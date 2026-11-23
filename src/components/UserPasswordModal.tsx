@@ -10,7 +10,8 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { supabase } from '@/integrations/supabase/client';
+import { callAdminFunction } from '@/lib/adminApi';
+import { generateSecurePassword, passwordStrength, MIN_PASSWORD_LENGTH } from '@/lib/password';
 import { successToast, errorToast } from '@/components/ui/enhanced-toast';
 import { Key, Eye, EyeOff, RefreshCw, Copy } from 'lucide-react';
 
@@ -36,42 +37,23 @@ export const UserPasswordModal: React.FC<UserPasswordModalProps> = ({
   const [loading, setLoading] = useState(false);
 
   const generatePassword = () => {
-    const charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*";
-    let password = "";
-    for (let i = 0; i < 12; i++) {
-      password += charset.charAt(Math.floor(Math.random() * charset.length));
-    }
-    setNewPassword(password);
+    setNewPassword(generateSecurePassword(16));
   };
 
   const handlePasswordReset = async () => {
     if (!newPassword || !user) return;
+
+    if (newPassword.length < MIN_PASSWORD_LENGTH) {
+      errorToast("Password Too Short", `Password must be at least ${MIN_PASSWORD_LENGTH} characters.`);
+      return;
+    }
     
     setLoading(true);
     try {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session) {
-        throw new Error('Not authenticated');
-      }
-
-      // Call Edge Function to update password
-      const response = await fetch(`https://bwcqbglfyvuvpbvaehcn.supabase.co/functions/v1/admin-update-password`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${session.access_token}`
-        },
-        body: JSON.stringify({
-          userId: user.user_id,
-          newPassword
-        })
+      await callAdminFunction('admin-update-password', {
+        userId: user.user_id,
+        newPassword,
       });
-
-      const result = await response.json();
-      
-      if (!response.ok) {
-        throw new Error(result.error || 'Failed to update password');
-      }
 
       successToast(
         "🎉 Password Updated Successfully!",
@@ -163,7 +145,7 @@ export const UserPasswordModal: React.FC<UserPasswordModalProps> = ({
             </div>
             {newPassword && (
               <p className="text-xs text-muted-foreground">
-                Password strength: {newPassword.length >= 8 ? 'Strong' : 'Weak'}
+                Password strength: {passwordStrength(newPassword)}
               </p>
             )}
           </div>

@@ -18,6 +18,7 @@ import { AddUserModal } from '@/components/AddUserModal';
 import { EditUserModal } from '@/components/EditUserModal';
 import { UserPasswordModal } from '@/components/UserPasswordModal';
 import { successToast, errorToast } from '@/components/ui/enhanced-toast';
+import { platformLabel, rewardAmount } from '@/lib/rewards';
 import { 
   Shield, 
   Users, 
@@ -510,7 +511,7 @@ const AdminDashboard = () => {
 
       successToast(
         "Post Status Updated",
-        `Post ${newStatus} successfully and user notified.`
+        `Post ${newStatus} successfully.`
       );
 
       fetchUserPosts();
@@ -562,13 +563,15 @@ const AdminDashboard = () => {
   const handleAccountAction = async (action: string, userId: string) => {
     try {
       switch (action) {
-        case 'resetPassword':
-          // This would trigger a password reset email in a real implementation
-          toast({
-            title: "Password Reset",
-            description: "Password reset email sent to user.",
-          });
+        case 'resetPassword': {
+          const target = users.find(u => u.user_id === userId);
+          if (target) {
+            setSelectedUser(target);
+            setShowUserDetails(false);
+            setShowPasswordModal(true);
+          }
           break;
+        }
         case 'suspendAccount':
           const { error: suspendError } = await supabase
             .from('profiles')
@@ -1230,8 +1233,8 @@ const AdminDashboard = () => {
                                  </div>
                                </TableCell>
                               <TableCell>
-                                <Badge variant="outline" className="capitalize">
-                                  {post.social_platform}
+                                <Badge variant="outline">
+                                  {platformLabel(post.social_platform)}
                                 </Badge>
                               </TableCell>
                               <TableCell>
@@ -1283,10 +1286,7 @@ const AdminDashboard = () => {
                                        <Button
                                          size="sm"
                                          onClick={() => {
-                                           const rewardAmount = post.social_platform === 'facebook' ? 200 : 
-                                                               post.social_platform === 'instagram' ? 500 : 
-                                                               post.social_platform === 'twitter' ? 700 : 200;
-                                           updatePostStatus(post.id, 'approved', rewardAmount);
+                                           updatePostStatus(post.id, 'approved', rewardAmount(post.social_platform));
                                          }}
                                          className="bg-green-500 hover:bg-green-600 text-white"
                                        >
@@ -1442,7 +1442,12 @@ const AdminDashboard = () => {
                                 className="w-full h-full object-cover transition-transform group-hover:scale-105"
                               />
                               <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center space-x-2">
-                                <Button size="sm" variant="secondary">
+                                <Button
+                                  size="sm"
+                                  variant="secondary"
+                                  title="View full image"
+                                  onClick={() => window.open(image.image_url, '_blank', 'noopener,noreferrer')}
+                                >
                                   <Eye className="w-3 h-3" />
                                 </Button>
                                 <Button 
@@ -1640,13 +1645,11 @@ const AdminDashboard = () => {
                                 <span className="capitalize">{submission.status.replace('_', ' ')}</span>
                               </Badge>
                               <div className="flex items-center space-x-2">
-                                <Button size="sm" variant="outline">
-                                  <Mail className="w-3 h-3 mr-1" />
-                                  Reply
-                                </Button>
-                                <Button size="sm" variant="outline">
-                                  <Eye className="w-3 h-3 mr-1" />
-                                  Details
+                                <Button size="sm" variant="outline" asChild>
+                                  <a href={`mailto:${submission.email}?subject=${encodeURIComponent('Re: your message to the Wunti campaign')}`}>
+                                    <Mail className="w-3 h-3 mr-1" />
+                                    Reply
+                                  </a>
                                 </Button>
                               </div>
                             </div>

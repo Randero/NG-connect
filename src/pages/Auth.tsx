@@ -11,6 +11,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { successToast, errorToast } from '@/components/ui/enhanced-toast';
 import { ForgotPasswordModal } from '@/components/ForgotPasswordModal';
 import { supabase } from '@/integrations/supabase/client';
+import { MIN_PASSWORD_LENGTH } from '@/lib/password';
 
 const Auth = () => {
   const [isLogin, setIsLogin] = useState(true);
@@ -72,10 +73,10 @@ const Auth = () => {
           return;
         }
 
-        if (formData.password.length < 6) {
+        if (formData.password.length < MIN_PASSWORD_LENGTH) {
           errorToast(
             "❌ Password Too Short",
-            "Password must be at least 6 characters long."
+            `Password must be at least ${MIN_PASSWORD_LENGTH} characters long.`
           );
           setLoading(false);
           return;
@@ -113,6 +114,15 @@ const Auth = () => {
           // Don't redirect immediately, let the auth state change handle it
         }
       } else {
+        if (formData.password.length < MIN_PASSWORD_LENGTH) {
+          errorToast(
+            "❌ Password Too Short",
+            `Password must be at least ${MIN_PASSWORD_LENGTH} characters long.`
+          );
+          setLoading(false);
+          return;
+        }
+
         const { error } = await signUp(formData.email, formData.password, formData.fullName, formData.phoneNumber);
         if (error) {
           errorToast(

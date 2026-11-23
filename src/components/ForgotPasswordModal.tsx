@@ -33,33 +33,20 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
     setLoading(true);
 
     try {
-      // First check if user exists in our database
-      const { data: profileData } = await supabase
-        .from('profiles')
-        .select('email')
-        .eq('email', email)
-        .single();
-
-      if (!profileData) {
-        errorToast(
-          "❌ User Not Found",
-          "No account found with this email address."
-        );
-        setLoading(false);
-        return;
-      }
-
-      // Send password reset email through Supabase Auth
-      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      // Always send the request and always show the same message, whether or not an account
+      // exists. Looking the email up first would let anyone test which emails are registered.
+      const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
         redirectTo: `${window.location.origin}/auth`,
       });
 
+      // Only surface genuine failures (e.g. rate limiting); "no such user" is not reported by
+      // Supabase Auth for this call.
       if (error) throw error;
 
       setEmailSent(true);
       successToast(
-        "📧 Reset Link Sent!",
-        "Check your email for password reset instructions."
+        "📧 Request Received",
+        "If an account exists for that email, a reset link is on its way."
       );
     } catch (error: any) {
       console.error('Error sending reset email:', error);
@@ -139,10 +126,10 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
             <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
               <CheckCircle className="w-8 h-8 text-green-600" />
             </div>
-            <h3 className="font-semibold text-lg mb-2">Reset Link Sent!</h3>
+            <h3 className="font-semibold text-lg mb-2">Check Your Email</h3>
             <p className="text-muted-foreground mb-6">
-              We've sent a password reset link to <strong>{email}</strong>. 
-              Check your email and follow the instructions to reset your password.
+              If an account exists for <strong>{email}</strong>, we've sent a password reset link to it.
+              Follow the instructions in the email to reset your password.
             </p>
             <Button onClick={handleClose} className="w-full">
               Done

@@ -1,44 +1,56 @@
 
 import { motion, useInView } from 'framer-motion';
 import { useRef, useEffect, useState } from 'react';
-import { Users, DollarSign, Share2, Award, TrendingUp, Zap } from 'lucide-react';
+import { Share2, TrendingUp, Zap, Image as ImageIcon, Wallet } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '@/contexts/AuthContext';
+import { PLATFORM_KEYS, PLATFORMS } from '@/lib/rewards';
+
+const MAX_REWARD = Math.max(...PLATFORM_KEYS.map((key) => PLATFORMS[key].airtime));
 
 const StatsSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true });
+  const navigate = useNavigate();
+  const { user } = useAuth();
 
+  const goToEarn = () => navigate(user ? '/dashboard' : '/auth');
+  const scrollToEarn = () =>
+    document.getElementById('post-earn')?.scrollIntoView({ behavior: 'smooth' });
+
+  // Facts about the Post & Earn programme itself (kept in sync with src/lib/rewards.ts).
   const stats = [
     {
-      icon: Users,
-      value: 1250,
-      label: 'Active Supporters',
+      icon: Share2,
+      value: PLATFORM_KEYS.length,
+      label: 'Platforms to Earn On',
       prefix: '',
-      suffix: '+',
+      suffix: '',
       color: 'text-blue-600',
       bgColor: 'bg-blue-100',
     },
     {
-      icon: Share2,
-      value: 15420,
-      label: 'Posts Shared',
-      prefix: '',
-      suffix: '+',
+      icon: Wallet,
+      value: MAX_REWARD,
+      label: 'Max Reward per Approved Post',
+      prefix: 'Up to ₦',
+      suffix: '',
       color: 'text-purple-600',
       bgColor: 'bg-purple-100',
     },
     {
-      icon: TrendingUp,
-      value: 340,
-      label: 'Daily Growth',
+      icon: ImageIcon,
+      value: 2,
+      label: 'Campaign Images per Post',
       prefix: '',
-      suffix: '%',
+      suffix: '',
       color: 'text-pink-600',
       bgColor: 'bg-pink-100',
     },
     {
       icon: Zap,
       value: 24,
-      label: 'Average Earn Time',
+      label: 'Review Time',
       prefix: '',
       suffix: ' hrs',
       color: 'text-yellow-600',
@@ -63,18 +75,18 @@ const StatsSection = () => {
             className="inline-flex items-center px-6 py-3 bg-blue-100 text-blue-600 rounded-full font-semibold mb-6"
           >
             <TrendingUp className="w-5 h-5 mr-2" />
-            Campaign Analytics
+            Program Overview
           </motion.div>
-          
+
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-            Real Impact, Real Numbers
+            Post & Earn at a Glance
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Join thousands of supporters who are already earning while helping spread our message of progress and change.
+            Share campaign content, spread our message of progress and change, and get rewarded once your post is verified.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {stats.map((stat, index) => (
             <StatCard
               key={stat.label}
@@ -107,6 +119,7 @@ const StatsSection = () => {
                 <motion.button
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
+                  onClick={goToEarn}
                   className="bg-white text-blue-600 px-8 py-4 rounded-full font-bold text-lg shadow-xl hover:shadow-2xl transition-all duration-200"
                 >
                   <Zap className="w-5 h-5 mr-2 inline" />
@@ -115,6 +128,7 @@ const StatsSection = () => {
                 <motion.button
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
+                  onClick={scrollToEarn}
                   className="border-2 border-white text-white hover:bg-white hover:text-blue-600 px-8 py-4 rounded-full font-bold text-lg transition-all duration-200"
                 >
                   Learn More

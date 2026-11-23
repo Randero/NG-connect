@@ -81,7 +81,7 @@ const HeroSection = () => {
               className="inline-flex items-center px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full text-white mb-6"
             >
               <Award className="w-4 h-4 mr-2" />
-              <span className="text-sm font-medium">Verified Candidate 2027</span>
+              <span className="text-sm font-medium">Bauchi 2027 Campaign</span>
             </motion.div>
 
             <motion.h1
@@ -148,16 +148,16 @@ const HeroSection = () => {
               className="flex items-center justify-center lg:justify-start space-x-8 mt-8 text-white/80"
             >
               <div className="text-center">
-                <div className="text-2xl font-bold">1,250+</div>
-                <div className="text-sm">Active Supporters</div>
+                <div className="text-2xl font-bold">30+</div>
+                <div className="text-sm">Years Experience</div>
               </div>
               <div className="text-center">
-                <div className="text-2xl font-bold">15K+</div>
-                <div className="text-sm">Posts Shared</div>
+                <div className="text-2xl font-bold">3</div>
+                <div className="text-sm">Platforms to Earn On</div>
               </div>
               <div className="text-center">
-                <div className="text-2xl font-bold">98%</div>
-                <div className="text-sm">Success Rate</div>
+                <div className="text-2xl font-bold">24 hrs</div>
+                <div className="text-sm">Review Time</div>
               </div>
             </motion.div>
           </motion.div>

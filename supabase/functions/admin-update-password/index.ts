@@ -1,69 +1,21 @@
 import { serve } from "https://deno.land/std@0.208.0/http/server.ts"
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.50.5'
+import { adminHandler, getRole, requireUserId } from '../_shared/http.ts'
+import { HttpError, assertCanManage, assertValidPassword } from '../_shared/rules.ts'
 
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-}
+serve(adminHandler(async ({ supabase, caller, body }) => {
+  const userId = requireUserId(body.userId)
+  assertValidPassword(body.newPassword)
+  const newPassword = body.newPassword
 
-serve(async (req) => {
-  if (req.method === 'OPTIONS') {
-    return new Response('ok', { headers: corsHeaders })
+  // Managers must not be able to reset an admin's (or another manager's) password, which would
+  // be an account takeover. Admins can reset anyone's.
+  const targetRole = await getRole(supabase, userId)
+  assertCanManage(caller.role, targetRole)
+
+  const { error } = await supabase.auth.admin.updateUserById(userId, { password: newPassword })
+  if (error) {
+    throw new HttpError(400, error.message)
   }
 
-  try {
-    const supabaseClient = createClient(
-      Deno.env.get('SUPABASE_URL') ?? '',
-      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
-    )
-
-    // Verify the requesting user is an admin
-    const authHeader = req.headers.get('Authorization')!
-    const token = authHeader.replace('Bearer ', '')
-    
-    const { data: { user } } = await supabaseClient.auth.getUser(token)
-    if (!user) {
-      return new Response(JSON.stringify({ error: 'Unauthorized' }), {
-        status: 401,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' }
-      })
-    }
-
-    const { data: profile } = await supabaseClient
-      .from('profiles')
-      .select('role')
-      .eq('user_id', user.id)
-      .single()
-
-    if (profile?.role !== 'admin' && profile?.role !== 'manager') {
-      return new Response(JSON.stringify({ error: 'Insufficient permissions' }), {
-        status: 403,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' }
-      })
-    }
-
-    const { userId, newPassword } = await req.json()
-
-    // Update user password using service role
-    const { data, error } = await supabaseClient.auth.admin.updateUserById(userId, {
-      password: newPassword
-    })
-
-    if (error) {
-      return new Response(JSON.stringify({ error: error.message }), {
-        status: 400,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' }
-      })
-    }
-
-    return new Response(JSON.stringify({ success: true }), {
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' }
-    })
-
-  } catch (error) {
-    return new Response(JSON.stringify({ error: error.message }), {
-      status: 500,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' }
-    })
-  }
-})
+  return { success: true }
+}))

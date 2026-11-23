@@ -2,13 +2,19 @@
 import { motion } from 'framer-motion';
 import { Facebook, Instagram, Twitter, Mail, Phone, MapPin, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '@/contexts/AuthContext';
 
 const Footer = () => {
+  const navigate = useNavigate();
+  const { user } = useAuth();
+
+  // Add the campaign's real profile URLs here; icons without a URL are not rendered.
   const socialLinks = [
-    { icon: Facebook, href: '#', label: 'Facebook' },
-    { icon: Instagram, href: '#', label: 'Instagram' },
-    { icon: Twitter, href: '#', label: 'Twitter' },
-  ];
+    { icon: Facebook, href: '', label: 'Facebook' },
+    { icon: Instagram, href: '', label: 'Instagram' },
+    { icon: Twitter, href: '', label: 'X (Twitter)' },
+  ].filter((link) => link.href);
 
   const quickLinks = [
     { name: 'About', href: '#about' },
@@ -17,14 +23,12 @@ const Footer = () => {
   ];
 
   const supportLinks = [
-    { name: 'Help Center', href: '#contact' },
-    { name: 'Privacy Policy', href: '#contact' },
-    { name: 'Terms of Service', href: '#contact' },
-    { name: 'Support', href: '#contact' },
+    { name: 'Post & Earn', href: '#post-earn' },
+    { name: 'Contact Support', href: '#contact' },
   ];
 
   return (
-    <footer id="contact" className="bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900 text-white">
+    <footer id="footer" className="bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900 text-white">
       {/* Newsletter Section */}
       <div className="border-b border-gray-700">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
@@ -38,19 +42,16 @@ const Footer = () => {
               Stay Connected with the Movement
             </h3>
             <p className="text-xl text-gray-300 max-w-3xl mx-auto mb-8">
-              Get the latest updates, event notifications, and exclusive opportunities to participate in our movement.
+              Create an account to take part in the Post & Earn programme and help spread our message.
             </p>
             
-            <div className="max-w-md mx-auto flex gap-4">
-              <input
-                type="email"
-                placeholder="Enter your email address"
-                className="flex-1 px-6 py-4 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
-              <Button className="bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-700 hover:to-blue-600 px-8 py-4 rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-200">
-                <ArrowRight className="w-5 h-5" />
-              </Button>
-            </div>
+            <Button
+              onClick={() => navigate(user ? '/dashboard' : '/auth')}
+              className="bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-700 hover:to-blue-600 px-8 py-6 rounded-full font-semibold text-lg shadow-lg hover:shadow-xl transition-all duration-200"
+            >
+              {user ? 'Go to Dashboard' : 'Join the Movement'}
+              <ArrowRight className="w-5 h-5 ml-2" />
+            </Button>
           </motion.div>
         </div>
       </div>
@@ -67,7 +68,7 @@ const Footer = () => {
           >
             <div className="flex items-center space-x-3 mb-6">
               <div className="w-12 h-12 bg-gradient-to-r from-blue-600 to-blue-500 rounded-full flex items-center justify-center">
-                <span className="text-white font-bold text-lg">KC</span>
+                <span className="text-white font-bold text-lg">BW</span>
               </div>
               <div>
                 <h2 className="text-2xl font-bold">Dr. Bala Maijama'a Wunti</h2>
@@ -178,7 +179,7 @@ const Footer = () => {
               transition={{ duration: 0.6 }}
               className="text-gray-300 text-sm"
             >
-              © 2024 Bala Wunti Campaign. All rights reserved.
+              © {new Date().getFullYear()} Bala Wunti Campaign. All rights reserved.
             </motion.p>
             <motion.p
               initial={{ opacity: 0 }}

@@ -34,79 +34,44 @@ const GallerySection = () => {
     }
   };
 
-  // Ultra-modern campaign gallery images
+  // Shown only until admins upload gallery images. Uses the campaign's own photos with
+  // neutral captions (no policy claims or stock imagery).
   const defaultImages = [
     {
-      id: '1',
-      image_url: 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=800&q=80',
-      title: 'Campaign Launch Rally',
-      description: 'Massive campaign launch with over 50,000 supporters at the National Stadium, marking the beginning of our transformative journey.'
+      id: 'default-1',
+      image_url: '/images/fada.png',
+      title: "Dr. Bala Maijama'a Wunti",
+      description: 'Campaign photo.'
     },
     {
-      id: '2',
-      image_url: 'https://images.unsplash.com/photo-1551836022-deb4988cc6c0?w=800&q=80',
-      title: 'Town Hall Meeting',
-      description: 'Interactive community forums where citizens voice their concerns and shape policy decisions for inclusive governance.'
+      id: 'default-2',
+      image_url: '/images/fadacapacity.jpg',
+      title: 'In Traditional Attire',
+      description: "A portrait of Dr. Bala Maijama'a Wunti."
     },
     {
-      id: '3',
-      image_url: 'https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=800&q=80',
-      title: 'Healthcare Reform Initiative',
-      description: 'Groundbreaking healthcare policy announcement ensuring free medical care for all citizens under 18 and above 65.'
+      id: 'default-3',
+      image_url: '/images/leedfada2.jpg',
+      title: 'Traditional Procession',
+      description: 'Dr. Wunti arriving on horseback, escorted by traditional attendants.'
     },
     {
-      id: '4',
-      image_url: 'https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=800&q=80',
-      title: 'Youth Empowerment Summit',
-      description: 'Launching the largest youth skills acquisition program in Nigeria, targeting 1 million young entrepreneurs.'
+      id: 'default-4',
+      image_url: '/images/redcapacity.jpg',
+      title: 'Community Gathering',
+      description: 'Meeting with community members at an event.'
     },
     {
-      id: '5',
-      image_url: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=800&q=80',
-      title: 'Economic Revival Plan',
-      description: 'Strategic partnership with international investors to create 5 million jobs across manufacturing and technology sectors.'
+      id: 'default-5',
+      image_url: '/images/theblue.png',
+      title: 'Campaign Photo',
+      description: 'Campaign photo.'
     },
     {
-      id: '6',
-      image_url: 'https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=800&q=80',
-      title: 'Green Nigeria Initiative',
-      description: 'Ambitious environmental program to plant 100 million trees and achieve carbon neutrality by 2030.'
-    },
-    {
-      id: '7',
-      image_url: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&q=80',
-      title: 'Digital Innovation Hub',
-      description: 'Opening state-of-the-art technology centers in all 36 states to bridge the digital divide and foster innovation.'
-    },
-    {
-      id: '8',
-      image_url: 'https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?w=800&q=80',
-      title: 'Educational Excellence Program',
-      description: 'Revolutionary education reform providing free quality education and digital learning tools for every Nigerian child.'
-    },
-    {
-      id: '9',
-      image_url: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800&q=80',
-      title: 'Infrastructure Development',
-      description: 'Massive infrastructure overhaul including new highways, rail systems, and smart cities across all geopolitical zones.'
-    },
-    {
-      id: '10',
-      image_url: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80',
-      title: 'Technology & Innovation',
-      description: 'Establishing Nigeria as the tech hub of Africa with comprehensive digital transformation initiatives.'
-    },
-    {
-      id: '11',
-      image_url: 'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=800&q=80',
-      title: 'Rural Development Focus',
-      description: 'Comprehensive rural development program bringing modern infrastructure and opportunities to every village.'
-    },
-    {
-      id: '12',
-      image_url: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=80',
-      title: 'Women Empowerment Initiative',
-      description: 'Groundbreaking program supporting 10 million women entrepreneurs with micro-loans and business training.'
+      id: 'default-6',
+      image_url: '/images/guy.png',
+      title: 'Campaign Photo',
+      description: 'Campaign photo.'
     }
   ];
 

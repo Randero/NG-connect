@@ -37,6 +37,18 @@ import {
 import { useAuth } from '@/contexts/AuthContext';
 import { successToast, errorToast } from '@/components/ui/enhanced-toast';
 import { supabase } from '@/integrations/supabase/client';
+import {
+  CAMPAIGN_HASHTAGS,
+  CAMPAIGN_TEXT,
+  PLATFORMS,
+  airtimeLabel,
+  dataLabel,
+  isPlatformKey,
+  isValidPostUrl,
+  platformLabel,
+  rewardAmount,
+  rewardLabel,
+} from '@/lib/rewards';
 
 const Dashboard = () => {
   const { user, userProfile, signOut, loading: authLoading } = useAuth();
@@ -50,6 +62,7 @@ const Dashboard = () => {
   const [loading, setLoading] = useState(false);
   const [showPlatformDialog, setShowPlatformDialog] = useState(false);
   const [showRewardDialog, setShowRewardDialog] = useState(false);
+  const [activeTab, setActiveTab] = useState('gallery');
   const [analytics, setAnalytics] = useState({
     totalEarnings: 0,
     postsSubmitted: 0,
@@ -165,7 +178,7 @@ const Dashboard = () => {
     
     successToast(
       "🔄 Redirecting...",
-      `Opening ${selectedPlatform.charAt(0).toUpperCase() + selectedPlatform.slice(1)} to post your content.`
+      `Opening ${platformLabel(selectedPlatform)} to post your content.`
     );
   };
 
@@ -178,13 +191,21 @@ const Dashboard = () => {
       return;
     }
 
+    if (!isValidPostUrl(postUrl, selectedPlatform)) {
+      errorToast(
+        "⚠️ Invalid Post Link",
+        `Please paste the link to your post on ${platformLabel(selectedPlatform)} (it should start with https://${isPlatformKey(selectedPlatform) ? PLATFORMS[selectedPlatform].domains[0] : ''}).`
+      );
+      return;
+    }
+
     setLoading(true);
     try {
       const { data, error } = await supabase
         .from('user_posts')
         .insert({
           user_id: user.id,
-          post_url: postUrl,
+          post_url: postUrl.trim(),
           social_platform: selectedPlatform,
           reward_type: rewardType,
           selected_images: selectedImages.map(img => img.image_url),
@@ -303,19 +324,19 @@ const Dashboard = () => {
   };
 
   const openSocialMediaPost = (platform: string, selectedImages: any[]) => {
-    const campaignText = 'Supporting Engr. Aliyu Muhammed Cambat for positive change! #AliyuCambat #Vote2024';
-    
+    const hashtags = CAMPAIGN_HASHTAGS.join(' ');
+
     // Create image descriptions for the caption
-    const imageDescriptions = selectedImages.map((img, index) => 
+    const imageDescriptions = selectedImages.map((img, index) =>
       `Image ${index + 1}: ${img.title}${img.caption ? ` - ${img.caption}` : ''}`
     ).join('\n\n');
-    
+
     // Create comprehensive caption with image info
-    const suggestedCaption = `${campaignText}\n\n${imageDescriptions}\n\nJoin the movement for positive change in our community! 🇳🇬\n\n#AliyuCambat #Vote2024 #Leadership #Change #Community`;
-    
+    const suggestedCaption = `${CAMPAIGN_TEXT}\n\n${imageDescriptions}\n\nJoin the movement for positive change in our community! 🇳🇬\n\n${hashtags}`;
+
     let url = '';
     let instructions = '';
-    
+
     switch (platform) {
       case 'facebook':
         url = 'https://www.facebook.com/';
@@ -326,18 +347,16 @@ const Dashboard = () => {
         instructions = 'Create a new post, upload your downloaded images, and paste the caption';
         break;
       case 'twitter':
-        url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(campaignText)}`;
-        instructions = 'Upload your downloaded images and complete your tweet';
+        url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(`${CAMPAIGN_TEXT} ${hashtags}`)}`;
+        instructions = 'Upload your downloaded images and complete your post';
         break;
-      case 'whatsapp':
-        url = `https://api.whatsapp.com/send?text=${encodeURIComponent(suggestedCaption)}`;
-        instructions = 'Share the message with your contacts';
-        break;
-      case 'linkedin':
-        url = 'https://www.linkedin.com/sharing/share-offsite/';
-        instructions = 'Create a new post, upload your downloaded images, and paste the caption';
-        break;
+      default:
+        return;
     }
+
+    // Open the tab right away, while we are still inside the click handler, so browsers do not
+    // block it as a pop-up. It is pointed at the platform once the images have downloaded.
+    const popup = window.open('', '_blank');
 
     // First download all images
     downloadAllSelectedImages().then(() => {
@@ -347,22 +366,37 @@ const Dashboard = () => {
           "🚀 Ready to Post!",
           `Images downloaded & caption copied. ${instructions}`
         );
+      }).catch(() => {
+        errorToast(
+          "⚠️ Caption Not Copied",
+          "We couldn't copy the caption automatically. Please write your own caption with the campaign hashtags."
+        );
       });
 
-      // Open the platform after a brief delay to allow downloads to complete
-      setTimeout(() => {
+      if (popup && !popup.closed) {
+        popup.location.href = url;
+      } else {
         window.open(url, '_blank');
-        
-        // Show helpful instructions
-        setTimeout(() => {
-          successToast(
-            "📱 Post Now!",
-            "1. Check your Downloads folder for images\n2. Upload the images to your post\n3. Paste the caption\n4. Share and copy the post URL back here"
-          );
-        }, 2000);
-      }, 1000);
+      }
+
+      // Show helpful instructions
+      setTimeout(() => {
+        successToast(
+          "📱 Post Now!",
+          "1. Check your Downloads folder for images\n2. Upload the images to your post\n3. Paste the caption\n4. Share and copy the post URL back here"
+        );
+      }, 2000);
     });
   };
+
+  const now = new Date();
+  const postsThisMonth = userPosts.filter((post) => {
+    const created = new Date(post.created_at);
+    return created.getMonth() === now.getMonth() && created.getFullYear() === now.getFullYear();
+  }).length;
+  const averageEarnings =
+    analytics.approvedPosts > 0 ? Math.round(analytics.totalEarnings / analytics.approvedPosts) : 0;
+  const rejectedPosts = userPosts.filter((post) => post.status === 'rejected').length;
 
   if (authLoading || (!user && !userProfile)) {
     return (
@@ -396,7 +430,7 @@ const Dashboard = () => {
               </Button>
               <div>
                 <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                  Ultra Dashboard
+                  Supporter Dashboard
                 </h1>
                 <p className="text-gray-600">Welcome back, {userProfile?.full_name || user.email}</p>
               </div>
@@ -433,7 +467,7 @@ const Dashboard = () => {
               </div>
               <div className="flex items-center mt-4 text-blue-100 text-sm">
                 <TrendingUp className="w-4 h-4 mr-1" />
-                <span>+12% from last month</span>
+                <span>From approved posts</span>
               </div>
             </CardContent>
           </Card>
@@ -493,7 +527,7 @@ const Dashboard = () => {
           </Card>
         </motion.div>
 
-        <Tabs defaultValue="gallery" className="space-y-8">
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-8">
           <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="gallery" className="flex items-center space-x-2">
               <ImageIcon className="w-4 h-4" />
@@ -638,18 +672,18 @@ const Dashboard = () => {
                   <CardContent className="space-y-4">
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Post URL (After posting on {selectedPlatform}, paste the link here) *
+                        Post URL (After posting on {platformLabel(selectedPlatform)}, paste the link here) *
                       </label>
                       <input
                         type="url"
                         value={postUrl}
                         onChange={(e) => setPostUrl(e.target.value)}
-                        placeholder={`https://${selectedPlatform}.com/...`}
+                        placeholder={`https://${isPlatformKey(selectedPlatform) ? PLATFORMS[selectedPlatform].domains[0] : 'example.com'}/...`}
                         className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                         required
                       />
                       <p className="text-xs text-gray-500 mt-1">
-                        Copy the exact URL of your {selectedPlatform} post and paste it here
+                        Copy the exact URL of your {platformLabel(selectedPlatform)} post and paste it here
                       </p>
                     </div>
 
@@ -657,10 +691,10 @@ const Dashboard = () => {
                       <h4 className="font-semibold text-gray-900 mb-2">Submission Guidelines:</h4>
                       <ul className="text-sm text-gray-700 space-y-1">
                         <li>• Post both selected images with their captions</li>
-                        <li>• Include hashtags: #AliyuCambat #Vote2024 #PositiveChange</li>
+                        <li>• Include hashtags: {CAMPAIGN_HASHTAGS.join(' ')}</li>
                         <li>• Copy the post link immediately after posting</li>
                         <li>• Your submission will be reviewed within 24 hours</li>
-                        <li>• Reward after approval: {rewardType === 'airtime' ? `₦${selectedPlatform === 'facebook' ? '200' : selectedPlatform === 'instagram' ? '500' : '700'} Airtime` : '2GB Data'}</li>
+                        <li>• Reward after approval: {rewardLabel(selectedPlatform, rewardType)}</li>
                       </ul>
                       
                       {selectedImages.length > 0 && (
@@ -724,11 +758,11 @@ const Dashboard = () => {
                     </div>
                     <div className="flex justify-between items-center p-4 bg-green-50 rounded-lg">
                       <span className="font-medium text-green-700">Average Earnings per Post</span>
-                      <span className="text-2xl font-bold text-green-600">₦500</span>
+                      <span className="text-2xl font-bold text-green-600">₦{averageEarnings.toLocaleString()}</span>
                     </div>
                     <div className="flex justify-between items-center p-4 bg-purple-50 rounded-lg">
                       <span className="font-medium text-purple-700">This Month's Posts</span>
-                      <span className="text-2xl font-bold text-purple-600">{analytics.postsSubmitted}</span>
+                      <span className="text-2xl font-bold text-purple-600">{postsThisMonth}</span>
                     </div>
                   </div>
                 </CardContent>
@@ -737,26 +771,28 @@ const Dashboard = () => {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center space-x-2">
-                    <Users className="w-6 h-6" />
-                    <span>Community Impact</span>
+                    <Share2 className="w-6 h-6" />
+                    <span>Posts by Platform</span>
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
-                    <div className="flex justify-between items-center p-4 bg-orange-50 rounded-lg">
-                      <span className="font-medium text-orange-700">Reach Score</span>
-                      <div className="flex items-center space-x-2">
-                        <Star className="w-5 h-5 text-orange-500" />
-                        <span className="text-2xl font-bold text-orange-600">4.8</span>
-                      </div>
-                    </div>
+                    {Object.keys(PLATFORMS).map((key) => {
+                      const PlatformIcon = getPlatformIcon(key);
+                      const count = userPosts.filter((post) => post.social_platform === key).length;
+                      return (
+                        <div key={key} className="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                          <span className="flex items-center space-x-2 font-medium text-gray-700">
+                            <PlatformIcon className="w-5 h-5" />
+                            <span>{platformLabel(key)}</span>
+                          </span>
+                          <span className="text-2xl font-bold text-gray-900">{count}</span>
+                        </div>
+                      );
+                    })}
                     <div className="flex justify-between items-center p-4 bg-red-50 rounded-lg">
-                      <span className="font-medium text-red-700">Engagement Level</span>
-                      <span className="text-2xl font-bold text-red-600">High</span>
-                    </div>
-                    <div className="flex justify-between items-center p-4 bg-indigo-50 rounded-lg">
-                      <span className="font-medium text-indigo-700">Campaign Contribution</span>
-                      <span className="text-2xl font-bold text-indigo-600">Elite</span>
+                      <span className="font-medium text-red-700">Rejected Posts</span>
+                      <span className="text-2xl font-bold text-red-600">{rejectedPosts}</span>
                     </div>
                   </div>
                 </CardContent>
@@ -784,7 +820,7 @@ const Dashboard = () => {
                       <Share2 className="w-12 h-12 text-gray-400 mx-auto mb-4" />
                       <h3 className="text-lg font-medium text-gray-900 mb-2">No posts yet</h3>
                       <p className="text-gray-600 mb-6">Start sharing campaign content to earn rewards!</p>
-                      <Button onClick={() => setSelectedImages([])} variant="outline">
+                      <Button onClick={() => setActiveTab('gallery')} variant="outline">
                         Share Your First Post
                       </Button>
                     </div>
@@ -800,7 +836,10 @@ const Dashboard = () => {
                                 <PlatformIcon className="w-5 h-5 text-gray-600" />
                               </div>
                               <div>
-                                <p className="font-medium text-gray-900 capitalize">{post.social_platform}</p>
+                                <p className="font-medium text-gray-900">
+                                  {platformLabel(post.social_platform)}
+                                  <span className="text-gray-500 font-normal capitalize"> · {post.reward_type}</span>
+                                </p>
                                 <p className="text-sm text-gray-600">
                                   {new Date(post.created_at).toLocaleDateString('en-US', {
                                     year: 'numeric',
@@ -819,7 +858,7 @@ const Dashboard = () => {
                               </Badge>
                               {post.status === 'approved' && (
                                 <div className="text-green-600 font-semibold">
-                                  +₦{post.earnings || 500}
+                                  +₦{post.earnings || rewardAmount(post.social_platform)}
                                 </div>
                               )}
                             </div>
@@ -847,7 +886,7 @@ const Dashboard = () => {
               {[
                 { name: 'facebook', icon: Facebook, color: 'bg-blue-600', label: 'Facebook' },
                 { name: 'instagram', icon: Instagram, color: 'bg-gradient-to-r from-purple-500 to-pink-500', label: 'Instagram' },
-                { name: 'twitter', icon: Twitter, color: 'bg-blue-400', label: 'Twitter' }
+                { name: 'twitter', icon: Twitter, color: 'bg-black', label: 'X (Twitter)' }
               ].map((platform) => {
                 const PlatformIcon = platform.icon;
                 return (
@@ -921,7 +960,7 @@ const Dashboard = () => {
                     Airtime Reward
                   </h3>
                   <p className="text-sm text-gray-600 group-hover:text-green-600 transition-colors">
-                    ₦{selectedPlatform === 'facebook' ? '200' : selectedPlatform === 'instagram' ? '500' : '700'} Mobile Credit
+                    {airtimeLabel(selectedPlatform)} Mobile Credit
                   </p>
                 </div>
                 {rewardType === 'airtime' && (
@@ -966,7 +1005,7 @@ const Dashboard = () => {
                     Data Reward
                   </h3>
                   <p className="text-sm text-gray-600 group-hover:text-blue-600 transition-colors">
-                    2GB Internet Data
+                    {dataLabel(selectedPlatform)} Internet Data
                   </p>
                 </div>
                 {rewardType === 'data' && (
@@ -1008,7 +1047,7 @@ const Dashboard = () => {
                   <p className={`text-sm mt-1 ${
                     rewardType === 'airtime' ? 'text-green-700' : 'text-blue-700'
                   }`}>
-                    You'll receive {rewardType === 'airtime' ? '₦500 mobile credit' : '2GB internet data'} after your post is approved.
+                    You'll receive {rewardLabel(selectedPlatform, rewardType)} after your post is approved.
                   </p>
                 </motion.div>
               )}
@@ -1036,7 +1075,7 @@ const Dashboard = () => {
                       className="w-full h-12 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-semibold shadow-lg hover:shadow-xl transition-all duration-300"
                     >
                       <Zap className="w-5 h-5 mr-2" />
-                      Post on {selectedPlatform.charAt(0).toUpperCase() + selectedPlatform.slice(1)} & Earn {rewardType === 'airtime' ? 'Airtime' : 'Data'}
+                      Post on {platformLabel(selectedPlatform)} & Earn {rewardType === 'airtime' ? 'Airtime' : 'Data'}
                     </Button>
                   </motion.div>
                 </motion.div>

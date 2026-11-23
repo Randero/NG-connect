@@ -5,6 +5,7 @@ import { Zap, Facebook, Instagram, X, DollarSign, Smartphone, Clock, CheckCircle
 import { Button } from '@/components/ui/button';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
+import { airtimeLabel, dataLabel } from '@/lib/rewards';
 
 const PostEarnSection = () => {
   const ref = useRef(null);
@@ -16,8 +17,8 @@ const PostEarnSection = () => {
     {
       name: 'Facebook',
       icon: Facebook,
-      reward: '₦200',
-      dataReward: '200 MB',
+      reward: airtimeLabel('facebook'),
+      dataReward: dataLabel('facebook'),
       color: 'bg-[#1877F2]',
       hoverColor: 'hover:bg-[#166FE5]',
       accentColor: 'from-[#E7F3FF] to-[#DEEBFF]',
@@ -28,8 +29,8 @@ const PostEarnSection = () => {
     {
       name: 'Instagram',
       icon: Instagram,
-      reward: '₦500',
-      dataReward: '500 MB',
+      reward: airtimeLabel('instagram'),
+      dataReward: dataLabel('instagram'),
       color: 'bg-gradient-to-r from-[#833AB4] via-[#FD1D1D] to-[#FCB045]',
       hoverColor: 'hover:from-[#7A2D9C] hover:via-[#E81717] hover:to-[#E39D3C]',
       accentColor: 'from-[#F4E6FF] to-[#FFE6E6]',
@@ -40,8 +41,8 @@ const PostEarnSection = () => {
     {
       name: 'X',
       icon: X,
-      reward: '₦700',
-      dataReward: '700 MB',
+      reward: airtimeLabel('twitter'),
+      dataReward: dataLabel('twitter'),
       color: 'bg-[#000000]',
       hoverColor: 'hover:bg-[#1a1a1a]',
       accentColor: 'from-[#F7F7F7] to-[#EEEEEE]',
@@ -102,7 +103,7 @@ const PostEarnSection = () => {
             Earn While You Support
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
-            Share campaign content on social media and get rewarded instantly. Choose airtime or data - it's that simple!
+            Share campaign content on social media and get rewarded once your post is verified. Choose airtime or data - it's that simple!
           </p>
           
           {/* Daily Limit Notice */}
@@ -176,7 +177,7 @@ const PostEarnSection = () => {
                 
                 {/* Rewards Section */}
                 <div className="px-8 space-y-3 mb-4">
-                  {/* Cash Reward */}
+                  {/* Airtime Reward */}
                   <div className="flex items-center justify-between p-4 bg-green-50 rounded-xl border border-green-100">
                     <div className="flex items-center space-x-3">
                       <div className="w-2 h-2 bg-green-500 rounded-full"></div>
@@ -367,8 +368,8 @@ const PostEarnSection = () => {
                   transition={{ delay: 2.2, duration: 0.6 }}
                   className="text-center text-gray-700 leading-relaxed text-lg"
                 >
-                  Rewards are processed automatically and delivered within 24 hours of verification. 
-                  Choose between instant cash payments or data top-ups.
+                  Our team reviews every submission, and approved rewards are delivered within 24 hours of verification.
+                  Choose between airtime or data top-ups.
                 </motion.p>
               </div>
             </motion.div>

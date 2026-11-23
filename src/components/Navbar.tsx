@@ -45,7 +45,7 @@ const Navbar = () => {
             className="flex items-center space-x-3"
           >
             <div className="w-10 h-10 bg-gradient-to-r from-blue-600 to-blue-500 rounded-full flex items-center justify-center">
-              <span className="text-white font-bold text-lg">KC</span>
+              <span className="text-white font-bold text-lg">BW</span>
             </div>
             <div className="hidden sm:block">
               <h1 className="text-xl font-bold text-gray-900">Wunti Connect</h1>

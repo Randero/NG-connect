@@ -10,6 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { successToast, errorToast } from '@/components/ui/enhanced-toast';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
+import { platformLabel, rewardAmount } from '@/lib/rewards';
 import { 
   Shield, 
   CheckCircle, 
@@ -150,7 +151,7 @@ const ModeratorDashboard = () => {
   const updatePostStatus = async (postId: string, newStatus: 'approved' | 'rejected', earnings?: number) => {
     const updateData: any = { status: newStatus };
     if (newStatus === 'approved') {
-      updateData.earnings = earnings || 500; // Default earnings
+      updateData.earnings = earnings ?? 0;
     } else if (newStatus === 'rejected') {
       updateData.earnings = 0; // No earnings for rejected posts
     }
@@ -171,7 +172,7 @@ const ModeratorDashboard = () => {
 
     successToast(
       "✅ Post Status Updated!",
-      `Post ${newStatus} successfully${newStatus === 'approved' ? ` - ₦${earnings || 500} earnings awarded` : ''}`
+      `Post ${newStatus} successfully${newStatus === 'approved' ? ` - ₦${earnings ?? 0} earnings awarded` : ''}`
     );
 
     fetchUserPosts();
@@ -235,7 +236,7 @@ const ModeratorDashboard = () => {
                 <p className="text-sm font-medium text-foreground">{userProfile?.full_name}</p>
                 <p className="text-xs text-muted-foreground flex items-center">
                   <Crown className="h-3 w-3 mr-1" />
-                  Moderator
+                  <span className="capitalize">{userProfile?.role || 'Moderator'}</span>
                 </p>
               </div>
               <Button
@@ -397,8 +398,8 @@ const ModeratorDashboard = () => {
                           </div>
                         </TableCell>
                         <TableCell>
-                          <Badge variant="outline" className="capitalize">
-                            {post.social_platform}
+                          <Badge variant="outline">
+                            {platformLabel(post.social_platform)}
                           </Badge>
                         </TableCell>
                         <TableCell>
@@ -445,7 +446,7 @@ const ModeratorDashboard = () => {
                             <div className="flex space-x-2">
                               <Button
                                 size="sm"
-                                onClick={() => updatePostStatus(post.id, 'approved', 500)}
+                                onClick={() => updatePostStatus(post.id, 'approved', rewardAmount(post.social_platform))}
                                 className="bg-green-500 hover:bg-green-600 text-white"
                               >
                                 <CheckCircle className="h-3 w-3 mr-1" />

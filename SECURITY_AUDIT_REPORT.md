@@ -1,5 +1,27 @@
 # Comprehensive Security Audit Report
 
+> ## Corrections (November 2026 review)
+>
+> The original report below overstated what was in place. A manual review found:
+>
+> - **PKCE was not enabled.** `src/integrations/supabase/client.ts` does not set `flowType: 'pkce'`.
+> - **No CSP was applied.** `index.html` had no Content-Security-Policy; the snippet was only a suggestion.
+>   Security headers are now set in `vercel.json` (untested on a live deployment: try it on a preview first).
+> - **`src/utils/security.ts` and `src/hooks/useSecurityCheck.ts` are not used anywhere.** They provide no protection.
+> - **Privilege escalation:** any visitor could make themselves admin (signup metadata `role` was trusted by the
+>   `handle_new_user` trigger, and users could update their own `role`). Fixed in
+>   `supabase/migrations/20261123120000_security_hardening.sql` and in the admin edge functions.
+> - **Reward fields:** users could submit posts as already approved with any earnings. Fixed in the same migration.
+> - **Admin edge functions** were called on a different Supabase project than the one the app uses, let managers
+>   promote themselves to admin or reset an admin's password, and had no input validation. Fixed.
+> - **Public `/admin-setup` page** (which relied on the escalation above) has been removed.
+>
+> Items still open: leaked-password protection and OTP expiry (Supabase dashboard settings), enforcing the
+> 24-hour posting limit and duplicate-link checks, server-side enforcement of suspended accounts, and a review of
+> the live-database policies for `user_analytics` / `user_levels`, which are not in the repository.
+
+---
+
 ## Executive Summary
 
 Your application has been thoroughly audited for security vulnerabilities and scalability concerns. Below are the findings and recommendations for handling 300,000+ daily users and 30,000+ concurrent users.

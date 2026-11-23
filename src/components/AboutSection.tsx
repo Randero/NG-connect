@@ -10,7 +10,7 @@ const AboutSection = () => {
   const achievements = [
     'Oil & Gas Technocrat with 30+ years of experience',
     'Led infrastructure projects worth ₦80+ billion',
-    'Improved a lot of communites by 300%',
+    'Improved a lot of communities by 300%',
     'Champion of youth empowerment and job creation across Bauchi State and northern Nigeria',
     'Trained 200+ Nigerian youths with career-ready skills through the Wunti Al-Khair Foundation',
     'Advocate for transparent, inclusive, and accountable governance',
@@ -81,7 +81,7 @@ const AboutSection = () => {
                 strategic leadership, and genuine community service to the people of Bauchi State.
                 With a proven track record of delivering results on both the national and global stage 
                 and a heart deeply rooted in the welfare of ordinary citizens,
-                he is ready to transform Bauchi into a state where every person truly thrives.,
+                he is ready to transform Bauchi into a state where every person truly thrives.
               </motion.p>
 
               {/* Achievements List */}
@@ -111,9 +111,10 @@ const AboutSection = () => {
                 transition={{ delay: 0.8, duration: 0.6 }}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
+                onClick={() => document.getElementById('vision')?.scrollIntoView({ behavior: 'smooth' })}
                 className="bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-700 hover:to-blue-600 text-white px-8 py-4 rounded-full font-bold text-lg shadow-lg hover:shadow-xl transition-all duration-200 inline-flex items-center"
               >
-                Learn More About My Vision
+                Learn More About the Vision
                 <ArrowRight className="w-5 h-5 ml-2" />
               </motion.button>
             </div>
@@ -160,10 +161,11 @@ const AboutSection = () => {
 
         {/* Vision Section */}
         <motion.div
+          id="vision"
           initial={{ opacity: 0, y: 50 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 0.6, duration: 0.8 }}
-          className="mt-20"
+          className="mt-20 scroll-mt-24"
         >
           <div className="text-center mb-16">
             <h3 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">

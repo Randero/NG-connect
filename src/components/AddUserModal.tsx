@@ -13,7 +13,8 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
 import { successToast, errorToast } from '@/components/ui/enhanced-toast';
-import { supabase } from '@/integrations/supabase/client';
+import { callAdminFunction } from '@/lib/adminApi';
+import { generateSecurePassword, passwordStrength, MIN_PASSWORD_LENGTH } from '@/lib/password';
 import { Mail, User, Shield, Lock } from 'lucide-react';
 
 interface AddUserModalProps {
@@ -42,32 +43,13 @@ export const AddUserModal: React.FC<AddUserModalProps> = ({
     setLoading(true);
 
     try {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session) {
-        throw new Error('Not authenticated');
-      }
-
-      // Call Edge Function to create user
-      const response = await fetch(`https://bwcqbglfyvuvpbvaehcn.supabase.co/functions/v1/admin-create-user`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${session.access_token}`
-        },
-        body: JSON.stringify({
-          email: formData.email,
-          password: formData.password,
-          fullName: formData.fullName,
-          phoneNumber: formData.phoneNumber,
-          role: formData.role
-        })
+      await callAdminFunction('admin-create-user', {
+        email: formData.email,
+        password: formData.password,
+        fullName: formData.fullName,
+        phoneNumber: formData.phoneNumber,
+        role: formData.role,
       });
-
-      const result = await response.json();
-      
-      if (!response.ok) {
-        throw new Error(result.error || 'Failed to create user');
-      }
 
       successToast(
         "🎉 User Created Successfully!",
@@ -105,12 +87,7 @@ export const AddUserModal: React.FC<AddUserModalProps> = ({
   };
 
   const generatePassword = () => {
-    const charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*";
-    let password = "";
-    for (let i = 0; i < 12; i++) {
-      password += charset.charAt(Math.floor(Math.random() * charset.length));
-    }
-    setFormData(prev => ({ ...prev, password }));
+    setFormData(prev => ({ ...prev, password: generateSecurePassword(16) }));
   };
 
   return (
@@ -207,6 +184,7 @@ export const AddUserModal: React.FC<AddUserModalProps> = ({
                 onChange={(e) => handleInputChange('password', e.target.value)}
                 className="pl-10 pr-24"
                 required
+                minLength={MIN_PASSWORD_LENGTH}
               />
               <Button
                 type="button"
@@ -220,7 +198,7 @@ export const AddUserModal: React.FC<AddUserModalProps> = ({
             </div>
             {formData.password && (
               <p className="text-xs text-muted-foreground">
-                Password strength: {formData.password.length >= 8 ? 'Strong' : 'Weak'}
+                Password strength: {passwordStrength(formData.password)}
               </p>
             )}
           </div>

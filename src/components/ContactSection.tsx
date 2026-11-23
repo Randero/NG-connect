@@ -160,29 +160,39 @@ const ContactSection = () => {
     }
   };
 
-  const contactInfo = [
+  const contactInfo: {
+    icon: React.ElementType;
+    title: string;
+    links: { label: string; href?: string }[];
+    description: string;
+  }[] = [
     {
       icon: Phone,
       title: 'Phone',
-      value: '+2348060602100 +2348137006617',
+      links: [
+        { label: '+234 806 060 2100', href: 'tel:+2348060602100' },
+        { label: '+234 813 700 6617', href: 'tel:+2348137006617' },
+      ],
       description: 'Available 24/7'
     },
     {
       icon: Mail,
       title: 'Email',
-      value: 'officialbalawunticampaigns@gmail.com',
+      links: [
+        { label: 'officialbalawunticampaigns@gmail.com', href: 'mailto:officialbalawunticampaigns@gmail.com' },
+      ],
       description: 'Response within 24hrs'
     },
     {
       icon: MapPin,
       title: 'Office',
-      value: 'Campaign Headquarters',
+      links: [{ label: 'Campaign Headquarters' }],
       description: 'Bauchi, Nigeria'
     }
   ];
 
   return (
-    <section className="py-20 bg-gradient-to-br from-blue-50 via-white to-gray-50">
+    <section id="contact" className="py-20 bg-gradient-to-br from-blue-50 via-white to-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           ref={ref}
@@ -238,7 +248,19 @@ const ContactSection = () => {
                   </div>
                   <div>
                     <h4 className="text-lg font-semibold text-gray-900 mb-1">{info.title}</h4>
-                    <p className="text-blue-600 font-medium mb-1">{info.value}</p>
+                    {info.links.map((link) =>
+                      link.href ? (
+                        <a
+                          key={link.label}
+                          href={link.href}
+                          className="block text-blue-600 font-medium mb-1 hover:underline break-all"
+                        >
+                          {link.label}
+                        </a>
+                      ) : (
+                        <p key={link.label} className="text-blue-600 font-medium mb-1">{link.label}</p>
+                      )
+                    )}
                     <p className="text-gray-500 text-sm">{info.description}</p>
                   </div>
                 </motion.div>

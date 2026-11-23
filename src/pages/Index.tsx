@@ -1,10 +1,6 @@
 
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Users, Target, Award, ChevronDown } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { useAuth } from '@/contexts/AuthContext';
-import { useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import Navbar from '@/components/Navbar';
 import HeroSection from '@/components/HeroSection';
 import StatsSection from '@/components/StatsSection';
@@ -18,14 +14,9 @@ import Footer from '@/components/Footer';
 
 const Index = () => {
   const [isLoaded, setIsLoaded] = useState(false);
-  const { user, userProfile, loading, isAdmin } = useAuth();
-  const navigate = useNavigate();
-
   useEffect(() => {
     setIsLoaded(true);
   }, []);
-
-  // Remove automatic redirect - let users stay on home page if they want
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-gray-50">
