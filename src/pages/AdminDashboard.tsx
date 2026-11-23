@@ -20,6 +20,7 @@ import { UserPasswordModal } from '@/components/UserPasswordModal';
 import { successToast, errorToast } from '@/components/ui/enhanced-toast';
 import { platformLabel, rewardAmount } from '@/lib/rewards';
 import { callAdminFunction } from '@/lib/adminApi';
+import { NewsManager } from '@/components/NewsManager';
 import { 
   Shield, 
   Users, 
@@ -49,7 +50,8 @@ import {
   UserX,
   Crown,
   Sparkles,
-  Key
+  Key,
+  Newspaper
 } from 'lucide-react';
 
 interface User {
@@ -811,7 +813,7 @@ const AdminDashboard = () => {
           transition={{ delay: 0.5 }}
         >
           <Tabs defaultValue="analytics" className="space-y-8">
-            <TabsList className="grid w-full grid-cols-5 bg-card/50 backdrop-blur-sm border border-border/50">
+            <TabsList className="grid w-full grid-cols-3 md:grid-cols-6 h-auto bg-card/50 backdrop-blur-sm border border-border/50">
               <TabsTrigger value="analytics" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
                 <BarChart3 className="w-4 h-4 mr-2" />
                 Analytics
@@ -827,6 +829,10 @@ const AdminDashboard = () => {
               <TabsTrigger value="gallery" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
                 <ImageIcon className="w-4 h-4 mr-2" />
                 Gallery
+              </TabsTrigger>
+              <TabsTrigger value="news" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+                <Newspaper className="w-4 h-4 mr-2" />
+                News
               </TabsTrigger>
               <TabsTrigger value="contact" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
                 <MessageSquare className="w-4 h-4 mr-2" />
@@ -1473,6 +1479,11 @@ const AdminDashboard = () => {
                   </CardContent>
                 </Card>
               </div>
+            </TabsContent>
+
+            {/* News Management */}
+            <TabsContent value="news">
+              <NewsManager authorProfileId={userProfile?.id} />
             </TabsContent>
 
             {/* Enhanced Contact Management */}

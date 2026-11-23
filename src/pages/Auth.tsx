@@ -123,9 +123,13 @@ const Auth = () => {
       } else if (isLogin) {
         const { error } = await signIn(formData.email, formData.password);
         if (error) {
+          // A suspended account is banned at the auth level, so Supabase reports "User is banned".
+          const banned = /banned/i.test(error.message || '');
           errorToast(
-            "❌ Login Failed",
-            error.message
+            banned ? "🚫 Account Suspended" : "❌ Login Failed",
+            banned
+              ? "Your account has been suspended. Please contact the campaign team."
+              : error.message
           );
         } else {
           successToast(
