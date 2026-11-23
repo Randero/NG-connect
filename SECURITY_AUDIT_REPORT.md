@@ -16,9 +16,14 @@
 >   promote themselves to admin or reset an admin's password, and had no input validation. Fixed.
 > - **Public `/admin-setup` page** (which relied on the escalation above) has been removed.
 >
-> Items still open: leaked-password protection and OTP expiry (Supabase dashboard settings), enforcing the
-> 24-hour posting limit and duplicate-link checks, server-side enforcement of suspended accounts, and a review of
-> the live-database policies for `user_analytics` / `user_levels`, which are not in the repository.
+> Also fixed afterwards (`supabase/migrations/20261123130000_correctness_rules.sql` and the new
+> `admin-set-account-status` / `admin-delete-user` functions): the 24-hour posting limit, duplicate-link and
+> real-platform-link checks, suspended accounts (now banned at the auth level and blocked from posting), deleting a
+> user (previously only the profile row was removed, so the login still worked), a contact-form rate limit, and the
+> password-reset page (it never appeared because the recovery flag arrives in the URL fragment, not the query string).
+>
+> Items still open: leaked-password protection and OTP expiry (Supabase dashboard settings), and a review of the
+> live-database policies for `user_analytics` / `user_levels`, which are not in the repository.
 
 ---
 

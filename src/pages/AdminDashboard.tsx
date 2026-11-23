@@ -19,6 +19,7 @@ import { EditUserModal } from '@/components/EditUserModal';
 import { UserPasswordModal } from '@/components/UserPasswordModal';
 import { successToast, errorToast } from '@/components/ui/enhanced-toast';
 import { platformLabel, rewardAmount } from '@/lib/rewards';
+import { callAdminFunction } from '@/lib/adminApi';
 import { 
   Shield, 
   Users, 
@@ -111,7 +112,10 @@ const AdminDashboard = () => {
   const [filteredSubmissions, setFilteredSubmissions] = useState<ContactSubmission[]>([]);
   const [filteredPosts, setFilteredPosts] = useState<UserPost[]>([]);
   const [loading, setLoading] = useState(false);
-  
+  const [usersHasMore, setUsersHasMore] = useState(false);
+  const [postsHasMore, setPostsHasMore] = useState(false);
+  const [submissionsHasMore, setSubmissionsHasMore] = useState(false);
+
   // Search and filter state
   const [userSearchTerm, setUserSearchTerm] = useState('');
   const [submissionSearchTerm, setSubmissionSearchTerm] = useState('');
@@ -216,65 +220,81 @@ const AdminDashboard = () => {
     setFilteredPosts(filtered);
   }, [userPosts, postSearchTerm, postStatusFilter]);
 
+  // Lists load one page at a time (PostgREST silently caps a plain select at 1,000 rows, which
+  // used to make every total on this page wrong). Totals come from one exact server-side call.
+  const PAGE_SIZE = 100;
+
+  const fetchStats = async () => {
+    try {
+      const { data, error } = await supabase.rpc('staff_dashboard_stats');
+      if (error) throw error;
+
+      const stats = (data ?? {}) as Record<string, number>;
+      setAnalytics(prev => ({
+        ...prev,
+        totalUsers: Number(stats.total_users ?? 0),
+        newUsersThisWeek: Number(stats.new_users_week ?? 0),
+        totalMessages: Number(stats.total_messages ?? 0),
+        pendingMessages: Number(stats.pending_messages ?? 0),
+        totalImages: Number(stats.total_images ?? 0),
+        activeImages: Number(stats.active_images ?? 0),
+        totalPosts: Number(stats.total_posts ?? 0),
+        pendingPosts: Number(stats.pending_posts ?? 0),
+        approvedPosts: Number(stats.approved_posts ?? 0),
+        totalEarnings: Number(stats.total_earnings ?? 0),
+      }));
+    } catch (error) {
+      console.error('Error fetching dashboard stats:', error);
+    }
+  };
+
   const fetchAllData = async () => {
     await Promise.all([
+      fetchStats(),
       fetchGalleryImages(),
-      fetchUsers(),
-      fetchContactSubmissions(),
-      fetchUserPosts()
+      fetchUsers(true),
+      fetchContactSubmissions(true),
+      fetchUserPosts(true)
     ]);
   };
 
-  const fetchUsers = async () => {
+  const fetchUsers = async (reset = false) => {
     try {
+      const from = reset ? 0 : users.length;
       const { data, error } = await supabase
         .from('profiles')
         .select('*')
-        .order('created_at', { ascending: false });
+        .order('created_at', { ascending: false })
+        .range(from, from + PAGE_SIZE - 1);
 
       if (error) throw error;
-      
-      const usersData = data || [];
-      setUsers(usersData);
-      
-      // Calculate analytics
-      const oneWeekAgo = new Date();
-      oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
-      
-      const newUsersThisWeek = usersData.filter(u => 
-        new Date(u.created_at) > oneWeekAgo
-      ).length;
-      
-      setAnalytics(prev => ({
-        ...prev,
-        totalUsers: usersData.length,
-        newUsersThisWeek
-      }));
+
+      const rows = data || [];
+      setUsers(prev => (reset ? rows : [...prev, ...rows]));
+      setUsersHasMore(rows.length === PAGE_SIZE);
     } catch (error) {
       console.error('Error fetching users:', error);
     }
   };
 
-  const fetchContactSubmissions = async () => {
+  const fetchContactSubmissions = async (reset = false) => {
     try {
+      const from = reset ? 0 : contactSubmissions.length;
       const { data, error } = await supabase
         .from('contact_submissions')
         .select('*')
-        .order('created_at', { ascending: false });
+        .order('created_at', { ascending: false })
+        .range(from, from + PAGE_SIZE - 1);
 
       if (error) throw error;
-      
-      const submissions = (data || []).map(submission => ({
+
+      const rows = data || [];
+      const submissions = rows.map(submission => ({
         ...submission,
-        status: submission.status as 'pending' | 'in_progress' | 'resolved' | 'closed' || 'pending'
+        status: (submission.status as 'pending' | 'in_progress' | 'resolved' | 'closed') || 'pending'
       }));
-      setContactSubmissions(submissions);
-      
-      setAnalytics(prev => ({
-        ...prev,
-        totalMessages: submissions.length,
-        pendingMessages: submissions.filter(s => s.status === 'pending').length
-      }));
+      setContactSubmissions(prev => (reset ? submissions : [...prev, ...submissions]));
+      setSubmissionsHasMore(rows.length === PAGE_SIZE);
     } catch (error) {
       console.error('Error fetching contact submissions:', error);
     }
@@ -302,51 +322,46 @@ const AdminDashboard = () => {
     }
   };
 
-  const fetchUserPosts = async () => {
+  const fetchUserPosts = async (reset = false) => {
     try {
-      // First get the posts
+      const from = reset ? 0 : userPosts.length;
       const { data: postsData, error: postsError } = await supabase
         .from('user_posts')
         .select('*')
-        .order('created_at', { ascending: false });
+        .order('created_at', { ascending: false })
+        .range(from, from + PAGE_SIZE - 1);
 
       if (postsError) throw postsError;
-      
-      // Then get user profiles separately
-      const { data: profilesData, error: profilesError } = await supabase
-        .from('profiles')
-        .select('user_id, full_name, email, phone_number');
 
-      if (profilesError) throw profilesError;
+      const rows = postsData || [];
 
-      // Create a map for quick lookup
-      const profileMap = profilesData?.reduce((acc, profile) => {
-        acc[profile.user_id] = profile;
-        return acc;
-      }, {} as Record<string, any>) || {};
-      
-      const enrichedPosts = (postsData || []).map(post => ({
+      // Only look up the people who authored the posts on this page.
+      const userIds = Array.from(new Set(rows.map(post => post.user_id)));
+      let profileMap: Record<string, any> = {};
+      if (userIds.length > 0) {
+        const { data: profilesData, error: profilesError } = await supabase
+          .from('profiles')
+          .select('user_id, full_name, email, phone_number')
+          .in('user_id', userIds);
+
+        if (profilesError) throw profilesError;
+
+        profileMap = (profilesData || []).reduce((acc, profile) => {
+          acc[profile.user_id] = profile;
+          return acc;
+        }, {} as Record<string, any>);
+      }
+
+      const enrichedPosts = rows.map(post => ({
         ...post,
         status: post.status as 'pending' | 'approved' | 'rejected',
         user_email: profileMap[post.user_id]?.email,
         user_name: profileMap[post.user_id]?.full_name,
         user_phone: profileMap[post.user_id]?.phone_number || 'No phone'
       }));
-      
-      setUserPosts(enrichedPosts);
-      
-      // Calculate post analytics
-      const totalEarnings = enrichedPosts.reduce((sum, post) => sum + (post.earnings || 0), 0);
-      const pendingPosts = enrichedPosts.filter(p => p.status === 'pending').length;
-      const approvedPosts = enrichedPosts.filter(p => p.status === 'approved').length;
-      
-      setAnalytics(prev => ({
-        ...prev,
-        totalPosts: enrichedPosts.length,
-        pendingPosts,
-        approvedPosts,
-        totalEarnings
-      }));
+
+      setUserPosts(prev => (reset ? enrichedPosts : [...prev, ...enrichedPosts]));
+      setPostsHasMore(rows.length === PAGE_SIZE);
     } catch (error) {
       console.error('Error fetching user posts:', error);
     }
@@ -497,24 +512,40 @@ const AdminDashboard = () => {
 
   const updatePostStatus = async (postId: string, newStatus: 'approved' | 'rejected', earnings?: number) => {
     try {
-      const updateData: any = { status: newStatus };
-      if (newStatus === 'approved' && earnings !== undefined) {
-        updateData.earnings = earnings;
-      }
+      const updateData: { status: 'approved' | 'rejected'; earnings: number } = {
+        status: newStatus,
+        earnings: newStatus === 'approved' ? (earnings ?? 0) : 0,
+      };
 
-      const { error } = await supabase
+      // Only a still-pending post can be reviewed, so two reviewers cannot both act on it.
+      const { data, error } = await supabase
         .from('user_posts')
         .update(updateData)
-        .eq('id', postId);
+        .eq('id', postId)
+        .eq('status', 'pending')
+        .select('id');
 
       if (error) throw error;
+
+      if (!data || data.length === 0) {
+        errorToast(
+          "Already Reviewed",
+          "Someone else has already reviewed this post. The list has been refreshed."
+        );
+        fetchUserPosts(true);
+        fetchStats();
+        return;
+      }
 
       successToast(
         "Post Status Updated",
         `Post ${newStatus} successfully.`
       );
 
-      fetchUserPosts();
+      setUserPosts(prev =>
+        prev.map(post => (post.id === postId ? { ...post, ...updateData } : post))
+      );
+      fetchStats();
     } catch (error: any) {
       toast({
         title: "Error",
@@ -524,39 +555,31 @@ const AdminDashboard = () => {
     }
   };
 
+  // Called by the details dialog AFTER the admin-update-role function has succeeded, so this only
+  // mirrors the new role locally (the database was already updated server-side).
   const updateUserRole = async (userId: string, newRole: string) => {
-    try {
-      const { error } = await supabase
-        .from('profiles')
-        .update({ role: newRole })
-        .eq('user_id', userId);
+    setUsers(prevUsers =>
+      prevUsers.map(user =>
+        user.user_id === userId ? { ...user, role: newRole } : user
+      )
+    );
 
-      if (error) throw error;
+    if (selectedUser && selectedUser.user_id === userId) {
+      setSelectedUser({ ...selectedUser, role: newRole });
+    }
+  };
 
-      successToast(
-        "Role Updated Successfully",
-        `${users.find(u => u.user_id === userId)?.full_name || 'User'}'s role has been updated to ${newRole}.`
-      );
+  const setAccountStatus = async (userId: string, status: 'active' | 'suspended') => {
+    await callAdminFunction('admin-set-account-status', { userId, status });
 
-      // Update the users list immediately
-      setUsers(prevUsers => 
-        prevUsers.map(user => 
-          user.user_id === userId ? { ...user, role: newRole } : user
-        )
-      );
-      
-      // Also update selectedUser if it's the one being modified
-      if (selectedUser && selectedUser.user_id === userId) {
-        setSelectedUser({ ...selectedUser, role: newRole });
-      }
-      
-      fetchUsers(); // Still fetch to ensure data consistency
-    } catch (error: any) {
-      toast({
-        title: "Error",
-        description: error.message,
-        variant: "destructive",
-      });
+    setUsers(prevUsers =>
+      prevUsers.map(user =>
+        user.user_id === userId ? { ...user, account_status: status } : user
+      )
+    );
+
+    if (selectedUser && selectedUser.user_id === userId) {
+      setSelectedUser({ ...selectedUser, account_status: status });
     }
   };
 
@@ -572,74 +595,39 @@ const AdminDashboard = () => {
           }
           break;
         }
-        case 'suspendAccount':
-          const { error: suspendError } = await supabase
-            .from('profiles')
-            .update({ account_status: 'suspended' })
-            .eq('user_id', userId);
-          
-          if (suspendError) throw suspendError;
-          
+        case 'suspendAccount': {
+          await setAccountStatus(userId, 'suspended');
           toast({
             title: "Account Suspended",
-            description: "User account has been suspended.",
+            description: "The user can no longer sign in.",
           });
-          
-          setUsers(prevUsers => 
-            prevUsers.map(user => 
-              user.user_id === userId ? { ...user, account_status: 'suspended' } : user
-            )
-          );
-          
-          // Update selectedUser if it's the one being modified
-          if (selectedUser && selectedUser.user_id === userId) {
-            setSelectedUser({ ...selectedUser, account_status: 'suspended' });
-          }
           break;
-        case 'unsuspendAccount':
-          const { error: unsuspendError } = await supabase
-            .from('profiles')
-            .update({ account_status: 'active' })
-            .eq('user_id', userId);
-          
-          if (unsuspendError) throw unsuspendError;
-          
+        }
+        case 'unsuspendAccount': {
+          await setAccountStatus(userId, 'active');
           toast({
             title: "Account Reactivated",
-            description: "User account has been reactivated.",
+            description: "The user can sign in again.",
           });
-          
-          setUsers(prevUsers => 
-            prevUsers.map(user => 
-              user.user_id === userId ? { ...user, account_status: 'active' } : user
-            )
-          );
-          
-          // Update selectedUser if it's the one being modified
-          if (selectedUser && selectedUser.user_id === userId) {
-            setSelectedUser({ ...selectedUser, account_status: 'active' });
-          }
           break;
-        case 'deleteAccount':
-          if (!confirm('Are you sure you want to delete this user? This action cannot be undone.')) {
+        }
+        case 'deleteAccount': {
+          if (!confirm('Are you sure you want to delete this user? Their login and posts will be removed. This action cannot be undone.')) {
             return;
           }
-          
-          const { error: deleteError } = await supabase
-            .from('profiles')
-            .delete()
-            .eq('user_id', userId);
-          
-          if (deleteError) throw deleteError;
-          
+
+          await callAdminFunction('admin-delete-user', { userId });
+
           toast({
             title: "Account Deleted",
-            description: "User account has been permanently deleted.",
+            description: "The user account has been permanently deleted.",
           });
-          
+
           setUsers(prevUsers => prevUsers.filter(user => user.user_id !== userId));
           setShowUserDetails(false);
+          fetchStats();
           break;
+        }
       }
     } catch (error: any) {
       toast({
@@ -664,7 +652,14 @@ const AdminDashboard = () => {
         description: `Request status updated to ${newStatus}.`,
       });
 
-      fetchContactSubmissions();
+      setContactSubmissions(prev =>
+        prev.map(submission =>
+          submission.id === submissionId
+            ? { ...submission, status: newStatus as ContactSubmission['status'] }
+            : submission
+        )
+      );
+      fetchStats();
     } catch (error: any) {
       toast({
         title: "Error",
@@ -679,33 +674,7 @@ const AdminDashboard = () => {
     setShowUserDetails(true);
   };
 
-  const deleteUser = async (userId: string) => {
-    if (!confirm('Are you sure you want to delete this user? This action cannot be undone.')) {
-      return;
-    }
-
-    try {
-      const { error } = await supabase
-        .from('profiles')
-        .delete()
-        .eq('user_id', userId);
-
-      if (error) throw error;
-
-      toast({
-        title: "User Deleted",
-        description: "User has been permanently removed.",
-      });
-
-      fetchUsers();
-    } catch (error: any) {
-      toast({
-        title: "Error",
-        description: error.message,
-        variant: "destructive",
-      });
-    }
-  };
+  const deleteUser = (userId: string) => handleAccountAction('deleteAccount', userId);
 
   if (authLoading) {
     return (
@@ -936,7 +905,7 @@ const AdminDashboard = () => {
                         User Management
                       </div>
                       <div className="flex items-center space-x-3">
-                        <Badge variant="outline">{filteredUsers.length} of {users.length} Users</Badge>
+                        <Badge variant="outline">{filteredUsers.length} shown · {users.length} of {analytics.totalUsers} loaded</Badge>
                         <Button
                           onClick={() => setShowAddUser(true)}
                           className="bg-primary hover:bg-primary/90"
@@ -1120,6 +1089,14 @@ const AdminDashboard = () => {
                       </Table>
                     </div>
                     
+                    {usersHasMore && (
+                      <div className="flex justify-center p-4 border-t border-border/50">
+                        <Button variant="outline" onClick={() => fetchUsers(false)}>
+                          Load more users
+                        </Button>
+                      </div>
+                    )}
+
                     {filteredUsers.length === 0 && (
                       <div className="text-center py-12">
                         <Users className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
@@ -1154,7 +1131,7 @@ const AdminDashboard = () => {
                         Post Management
                       </div>
                       <div className="flex items-center space-x-3">
-                        <Badge variant="outline">{filteredPosts.length} of {userPosts.length} Posts</Badge>
+                        <Badge variant="outline">{filteredPosts.length} shown · {userPosts.length} of {analytics.totalPosts} loaded</Badge>
                         <Badge variant="secondary" className="bg-yellow-100 text-yellow-800">
                           {analytics.pendingPosts} Pending
                         </Badge>
@@ -1330,6 +1307,14 @@ const AdminDashboard = () => {
                       </Table>
                     </div>
 
+                    {postsHasMore && (
+                      <div className="flex justify-center p-4 border-t border-border/50">
+                        <Button variant="outline" onClick={() => fetchUserPosts(false)}>
+                          Load more posts
+                        </Button>
+                      </div>
+                    )}
+
                     {filteredPosts.length === 0 && (
                       <div className="text-center py-12">
                         <Activity className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
@@ -1502,7 +1487,7 @@ const AdminDashboard = () => {
                         User Requests & Contact Messages
                       </div>
                       <div className="flex items-center space-x-3">
-                        <Badge variant="outline">{filteredSubmissions.length} of {contactSubmissions.length} Requests</Badge>
+                        <Badge variant="outline">{filteredSubmissions.length} shown · {contactSubmissions.length} of {analytics.totalMessages} loaded</Badge>
                       </div>
                     </CardTitle>
                     <CardDescription>
@@ -1660,6 +1645,14 @@ const AdminDashboard = () => {
                   </AnimatePresence>
                 </div>
 
+                {submissionsHasMore && (
+                  <div className="flex justify-center">
+                    <Button variant="outline" onClick={() => fetchContactSubmissions(false)}>
+                      Load more messages
+                    </Button>
+                  </div>
+                )}
+
                 {filteredSubmissions.length === 0 && (
                   <div className="text-center py-12">
                     <MessageSquare className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
@@ -1689,14 +1682,14 @@ const AdminDashboard = () => {
       <AddUserModal
         isOpen={showAddUser}
         onClose={() => setShowAddUser(false)}
-        onUserAdded={fetchUsers}
+        onUserAdded={() => { fetchUsers(true); fetchStats(); }}
       />
 
       <EditUserModal
         user={selectedUser}
         isOpen={showEditUser}
         onClose={() => setShowEditUser(false)}
-        onUserUpdated={fetchUsers}
+        onUserUpdated={() => fetchUsers(true)}
       />
 
       <UserPasswordModal

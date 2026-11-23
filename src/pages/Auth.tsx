@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -18,7 +18,6 @@ const Auth = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [showForgotPassword, setShowForgotPassword] = useState(false);
-  const [isPasswordReset, setIsPasswordReset] = useState(false);
   const [confirmPassword, setConfirmPassword] = useState('');
   const [formData, setFormData] = useState({
     email: '',
@@ -27,35 +26,55 @@ const Auth = () => {
     phoneNumber: '',
   });
 
-  const { signIn, signUp, user, userProfile, isAdmin, isModerator } = useAuth();
-  const [searchParams] = useSearchParams();
+  const {
+    signIn,
+    signUp,
+    user,
+    userProfile,
+    isAdmin,
+    isManager,
+    isModerator,
+    isRecovery,
+    clearRecovery,
+    accessDenied,
+    clearAccessDenied,
+  } = useAuth();
   const navigate = useNavigate();
+
+  // True when the user arrived from a password-reset email (detected by AuthContext from the
+  // PASSWORD_RECOVERY event / URL fragment, not from a query string).
+  const isPasswordReset = isRecovery;
 
   const [hasRedirected, setHasRedirected] = useState(false);
 
+  // A suspended/deactivated account is signed straight back out by AuthContext; tell the user why.
   useEffect(() => {
-    // Check if this is a password reset session
-    const type = searchParams.get('type');
-    if (type === 'recovery') {
-      setIsPasswordReset(true);
-      setIsLogin(true); // Show login form but with password reset fields
+    if (accessDenied) {
+      errorToast("🚫 Access Denied", accessDenied);
+      clearAccessDenied();
+    }
+  }, [accessDenied, clearAccessDenied]);
+
+  useEffect(() => {
+    if (isPasswordReset) {
+      setIsLogin(true);
       return;
     }
 
-    // Only redirect if both user and profile are loaded and we haven't redirected yet
-    // and this is not a password reset flow
-    if (user && userProfile && !hasRedirected && !isPasswordReset) {
+    // Redirect once both the user and their profile are loaded, except during a password reset.
+    if (user && userProfile && !hasRedirected) {
       setHasRedirected(true);
-      
+
       if (isAdmin) {
         navigate('/admin', { replace: true });
-      } else if (isModerator) {
+      } else if (isManager || isModerator) {
+        // Managers and moderators review posts in the moderator console.
         navigate('/moderator', { replace: true });
       } else {
         navigate('/dashboard', { replace: true });
       }
     }
-  }, [user, userProfile, isAdmin, isModerator, navigate, hasRedirected, searchParams, isPasswordReset]);
+  }, [user, userProfile, isAdmin, isManager, isModerator, navigate, hasRedirected, isPasswordReset]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -96,8 +115,10 @@ const Auth = () => {
             "🎉 Password Updated!",
             "Your password has been successfully updated."
           );
-          setIsPasswordReset(false);
-          navigate('/', { replace: true });
+          // Leaving recovery mode lets the redirect effect send them to their dashboard.
+          setFormData((prev) => ({ ...prev, password: '' }));
+          setConfirmPassword('');
+          clearRecovery();
         }
       } else if (isLogin) {
         const { error } = await signIn(formData.email, formData.password);

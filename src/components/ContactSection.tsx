@@ -110,7 +110,8 @@ const ContactSection = () => {
 
       if (error) {
         // Check if it's a rate limiting error
-        if (error.message.includes('rate limit') || error.message.includes('too many')) {
+        const errorText = error.message.toLowerCase();
+        if (errorText.includes('rate limit') || errorText.includes('too many')) {
           errorToast(
             "⚠️ Rate Limit Exceeded",
             "You've submitted too many messages recently. Please wait before trying again."

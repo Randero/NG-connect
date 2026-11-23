@@ -63,6 +63,7 @@ const ModeratorDashboard = () => {
     totalEarnings: 0
   });
   const [loading, setLoading] = useState(true);
+  const [postsHasMore, setPostsHasMore] = useState(false);
   
   // Search and filter states
   const [postSearch, setPostSearch] = useState('');
@@ -79,10 +80,31 @@ const ModeratorDashboard = () => {
     }
   }, [user, isManager, isModerator, authLoading, navigate]);
 
+  // Lists load one page at a time (a plain select is silently capped at 1,000 rows by PostgREST),
+  // and the totals come from one exact server-side call instead of being counted from the list.
+  const PAGE_SIZE = 100;
+
+  const fetchStats = async () => {
+    const { data, error } = await supabase.rpc('staff_dashboard_stats');
+    if (error) {
+      console.error('Error fetching stats:', error);
+      return;
+    }
+
+    const stats = (data ?? {}) as Record<string, number>;
+    setAnalytics({
+      totalPosts: Number(stats.total_posts ?? 0),
+      pendingPosts: Number(stats.pending_posts ?? 0),
+      approvedPosts: Number(stats.approved_posts ?? 0),
+      rejectedPosts: Number(stats.rejected_posts ?? 0),
+      totalEarnings: Number(stats.total_earnings ?? 0)
+    });
+  };
+
   const fetchModeratorData = async () => {
     setLoading(true);
     try {
-      await fetchUserPosts();
+      await Promise.all([fetchStats(), fetchUserPosts(true)]);
     } catch (error) {
       console.error('Error fetching moderator data:', error);
       errorToast(
@@ -94,72 +116,64 @@ const ModeratorDashboard = () => {
     }
   };
 
-  const fetchUserPosts = async () => {
+  const fetchUserPosts = async (reset = false) => {
+    const from = reset ? 0 : userPosts.length;
     const { data: posts, error: postsError } = await supabase
       .from('user_posts')
       .select('*')
-      .order('created_at', { ascending: false });
+      .order('created_at', { ascending: false })
+      .range(from, from + PAGE_SIZE - 1);
 
     if (postsError) {
       console.error('Error fetching posts:', postsError);
+      errorToast("❌ Could Not Load Posts", "Please refresh the page and try again.");
       return;
     }
 
-    if (posts) {
-      const { data: profiles, error: profilesError } = await supabase
+    const rows = posts || [];
+
+    // Only look up the people who authored the posts on this page.
+    const userIds = Array.from(new Set(rows.map(post => post.user_id)));
+    let profiles: { user_id: string; email: string | null; full_name: string | null; phone_number: string | null }[] = [];
+    if (userIds.length > 0) {
+      const { data, error: profilesError } = await supabase
         .from('profiles')
-        .select('user_id, email, full_name, phone_number');
+        .select('user_id, email, full_name, phone_number')
+        .in('user_id', userIds);
 
       if (profilesError) {
         console.error('Error fetching profiles:', profilesError);
-        setUserPosts(posts as UserPost[]);
-        calculateAnalytics(posts as UserPost[]);
-        return;
       }
-
-      const postsWithUserInfo = posts.map(post => {
-        const userProfile = profiles?.find(p => p.user_id === post.user_id);
-        return {
-          ...post,
-          user_email: userProfile?.email || 'Unknown',
-          user_name: userProfile?.full_name || 'Unknown User',
-          user_phone: userProfile?.phone_number || 'No phone',
-        };
-      });
-
-      setUserPosts(postsWithUserInfo as UserPost[]);
-      calculateAnalytics(postsWithUserInfo as UserPost[]);
+      profiles = data || [];
     }
-  };
 
-  const calculateAnalytics = (posts: UserPost[]) => {
-    const totalPosts = posts.length;
-    const pendingPosts = posts.filter(p => p.status === 'pending').length;
-    const approvedPosts = posts.filter(p => p.status === 'approved').length;
-    const rejectedPosts = posts.filter(p => p.status === 'rejected').length;
-    const totalEarnings = posts.reduce((sum, p) => sum + (p.earnings || 0), 0);
+    const postsWithUserInfo = rows.map(post => {
+      const profile = profiles.find(p => p.user_id === post.user_id);
+      return {
+        ...post,
+        user_email: profile?.email || 'Unknown',
+        user_name: profile?.full_name || 'Unknown User',
+        user_phone: profile?.phone_number || 'No phone',
+      };
+    }) as UserPost[];
 
-    setAnalytics({
-      totalPosts,
-      pendingPosts,
-      approvedPosts,
-      rejectedPosts,
-      totalEarnings
-    });
+    setUserPosts(prev => (reset ? postsWithUserInfo : [...prev, ...postsWithUserInfo]));
+    setPostsHasMore(rows.length === PAGE_SIZE);
   };
 
   const updatePostStatus = async (postId: string, newStatus: 'approved' | 'rejected', earnings?: number) => {
-    const updateData: any = { status: newStatus };
-    if (newStatus === 'approved') {
-      updateData.earnings = earnings ?? 0;
-    } else if (newStatus === 'rejected') {
-      updateData.earnings = 0; // No earnings for rejected posts
-    }
+    const updateData = {
+      status: newStatus,
+      earnings: newStatus === 'approved' ? (earnings ?? 0) : 0,
+    };
 
-    const { error } = await supabase
+    // Only a still-pending post can be reviewed, so two moderators cannot both act on it.
+    const { data, error } = await supabase
       .from('user_posts')
       .update(updateData)
-      .eq('id', postId);
+      .eq('id', postId)
+      .eq('status', 'pending')
+      .select('id');
 
     if (error) {
       console.error('Error updating post status:', error);
@@ -170,12 +184,24 @@ const ModeratorDashboard = () => {
       return;
     }
 
+    if (!data || data.length === 0) {
+      errorToast(
+        "Already Reviewed",
+        "Someone else has already reviewed this post. The list has been refreshed."
+      );
+      fetchModeratorData();
+      return;
+    }
+
     successToast(
       "✅ Post Status Updated!",
       `Post ${newStatus} successfully${newStatus === 'approved' ? ` - ₦${earnings ?? 0} earnings awarded` : ''}`
     );
 
-    fetchUserPosts();
+    setUserPosts(prev =>
+      prev.map(post => (post.id === postId ? { ...post, ...updateData } : post))
+    );
+    fetchStats();
   };
 
   // Filter function
@@ -468,6 +494,17 @@ const ModeratorDashboard = () => {
                   </TableBody>
                 </Table>
               </div>
+
+              {postsHasMore && (
+                <div className="flex flex-col items-center gap-2">
+                  <p className="text-sm text-muted-foreground">
+                    Showing {userPosts.length} of {analytics.totalPosts} posts
+                  </p>
+                  <Button variant="outline" onClick={() => fetchUserPosts(false)}>
+                    Load more posts
+                  </Button>
+                </div>
+              )}
             </CardContent>
           </Card>
         </motion.div>

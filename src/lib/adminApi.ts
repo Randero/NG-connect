@@ -1,6 +1,11 @@
 import { supabase } from '@/integrations/supabase/client';
 
-export type AdminFunction = 'admin-create-user' | 'admin-update-password' | 'admin-update-role';
+export type AdminFunction =
+  | 'admin-create-user'
+  | 'admin-update-password'
+  | 'admin-update-role'
+  | 'admin-set-account-status'
+  | 'admin-delete-user';
 
 /**
  * Calls one of the admin edge functions through the app's configured Supabase client, so the

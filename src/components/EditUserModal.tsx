@@ -54,11 +54,12 @@ export const EditUserModal: React.FC<EditUserModalProps> = ({
       // Update profile information
       const { error } = await supabase
         .from('profiles')
+        // Only name and phone are editable here. The email is the account's login (changing the
+        // profile copy would make it disagree with it) and roles are changed from the details
+        // dialog, which goes through the admin-update-role function and its safety checks.
         .update({
           full_name: formData.fullName,
-          email: formData.email,
-          phone_number: formData.phoneNumber,
-          role: formData.role
+          phone_number: formData.phoneNumber
         })
         .eq('user_id', user.user_id);
 
@@ -133,11 +134,14 @@ export const EditUserModal: React.FC<EditUserModalProps> = ({
                 type="email"
                 placeholder="Enter email address"
                 value={formData.email}
-                onChange={(e) => handleInputChange('email', e.target.value)}
                 className="pl-10"
-                required
+                disabled
+                readOnly
               />
             </div>
+            <p className="text-xs text-muted-foreground">
+              The email is the user's login and can't be changed here.
+            </p>
           </div>
 
           <div className="space-y-2">
@@ -154,26 +158,9 @@ export const EditUserModal: React.FC<EditUserModalProps> = ({
             </div>
           </div>
 
-          <div className="space-y-2">
-            <Label htmlFor="role">Role</Label>
-            <div className="relative">
-              <Shield className="absolute left-3 top-3 h-4 w-4 text-muted-foreground z-10" />
-              <Select
-                value={formData.role}
-                onValueChange={(value) => handleInputChange('role', value)}
-              >
-                <SelectTrigger className="pl-10">
-                  <SelectValue placeholder="Select role" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="user">User - Basic access</SelectItem>
-                  <SelectItem value="moderator">Moderator - Content moderation</SelectItem>
-                  <SelectItem value="manager">Manager - User management</SelectItem>
-                  <SelectItem value="admin">Admin - Full access</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
+          <p className="text-xs text-muted-foreground">
+            To change this user's role, open their details and use the Permissions tab.
+          </p>
 
           <div className="flex space-x-3 pt-4">
             <Button

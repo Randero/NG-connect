@@ -51,7 +51,7 @@ import {
 } from '@/lib/rewards';
 
 const Dashboard = () => {
-  const { user, userProfile, signOut, loading: authLoading } = useAuth();
+  const { user, userProfile, signOut, loading: authLoading, profileError, refreshProfile } = useAuth();
   
   const navigate = useNavigate();
   const [galleryImages, setGalleryImages] = useState<any[]>([]);
@@ -148,7 +148,22 @@ const Dashboard = () => {
     setSelectedImages(selectedImages.filter((_, i) => i !== index));
   };
 
+  // The database enforces these rules (src: supabase/migrations/..._correctness_rules.sql); this just
+  // turns its messages into something readable.
+  const friendlyPostError = (message: string) => {
+    const m = (message || '').toLowerCase();
+    if (m.includes('every 24 hours')) return 'You can only submit one post every 24 hours.';
+    if (m.includes('already been submitted')) return 'This post link has already been submitted.';
+    if (m.includes('not a valid')) return 'That link is not a valid post link for the selected platform.';
+    if (m.includes('not active')) return 'Your account is not active, so you cannot submit posts.';
+    return 'There was an error submitting your post. Please try again.';
+  };
+
   const handleShowPlatforms = () => {
+    if (!canPostNow) {
+      errorToast("⏳ Daily Limit Reached", `You can post again in ${waitLabel}.`);
+      return;
+    }
     if (selectedImages.length === 2) {
       setShowPlatformDialog(true);
     } else {
@@ -191,6 +206,11 @@ const Dashboard = () => {
       return;
     }
 
+    if (!canPostNow) {
+      errorToast("⏳ Daily Limit Reached", `You can post again in ${waitLabel}.`);
+      return;
+    }
+
     if (!isValidPostUrl(postUrl, selectedPlatform)) {
       errorToast(
         "⚠️ Invalid Post Link",
@@ -214,10 +234,9 @@ const Dashboard = () => {
 
       if (error) {
         console.error('Error submitting post:', error);
-        errorToast(
-          "❌ Submission Failed",
-          "There was an error submitting your post. Please try again."
-        );
+        errorToast("❌ Submission Failed", friendlyPostError(error.message));
+        // The rules may have changed since the list was loaded (e.g. posted from another device).
+        await fetchUserAnalytics();
         return;
       }
 
@@ -398,6 +417,15 @@ const Dashboard = () => {
     analytics.approvedPosts > 0 ? Math.round(analytics.totalEarnings / analytics.approvedPosts) : 0;
   const rejectedPosts = userPosts.filter((post) => post.status === 'rejected').length;
 
+  // One post per 24 hours: pending and approved posts count, rejected ones do not.
+  const latestCountedPost = userPosts
+    .filter((post) => post.status === 'pending' || post.status === 'approved')
+    .reduce<number>((latest, post) => Math.max(latest, new Date(post.created_at).getTime()), 0);
+  const nextPostAt = latestCountedPost ? latestCountedPost + 24 * 60 * 60 * 1000 : 0;
+  const msUntilNextPost = Math.max(0, nextPostAt - now.getTime());
+  const canPostNow = msUntilNextPost === 0;
+  const waitLabel = `${Math.floor(msUntilNextPost / 3600000)}h ${Math.ceil((msUntilNextPost % 3600000) / 60000)}m`;
+
   if (authLoading || (!user && !userProfile)) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-gray-50 flex items-center justify-center">
@@ -405,6 +433,25 @@ const Dashboard = () => {
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
           <p className="text-gray-600">Loading...</p>
         </div>
+      </div>
+    );
+  }
+
+  if (profileError && user) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-gray-50 flex items-center justify-center p-4">
+        <Card className="max-w-md w-full text-center">
+          <CardHeader>
+            <CardTitle>We couldn't load your account</CardTitle>
+            <CardDescription>
+              Something went wrong while loading your profile. Please try again, or sign out and back in.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-3">
+            <Button onClick={() => refreshProfile()}>Try again</Button>
+            <Button variant="outline" onClick={handleLogout}>Sign out</Button>
+          </CardContent>
+        </Card>
       </div>
     );
   }
@@ -640,9 +687,19 @@ const Dashboard = () => {
                     </div>
                   )}
 
+                  {!canPostNow && (
+                    <div className="mt-6 flex items-start space-x-3 rounded-xl border border-orange-200 bg-orange-50 p-4 text-orange-800">
+                      <Clock className="w-5 h-5 mt-0.5 flex-shrink-0" />
+                      <p className="text-sm">
+                        You've already submitted a post in the last 24 hours (one reward per 24 hours).
+                        You can post again in <strong>{waitLabel}</strong>.
+                      </p>
+                    </div>
+                  )}
+
                   <Button
                     onClick={handleShowPlatforms}
-                    disabled={selectedImages.length !== 2}
+                    disabled={selectedImages.length !== 2 || !canPostNow}
                     className="w-full mt-6 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
                   >
                     <Share2 className="w-4 h-4 mr-2" />
