@@ -6,7 +6,7 @@ import HeroSection from '@/components/HeroSection';
 import StatsSection from '@/components/StatsSection';
 import AboutSection from '@/components/AboutSection';
 import PostEarnSection from '@/components/PostEarnSection';
-import MeetKombatSection from '@/components/MeetKombatSection';
+import MeetCandidateSection from '@/components/MeetCandidateSection';
 import GallerySection from '@/components/GallerySection';
 import NewsSection from '@/components/NewsSection';
 import ContactSection from '@/components/ContactSection';
@@ -30,7 +30,7 @@ const Index = () => {
       >
         <HeroSection />
         <StatsSection />
-        <MeetKombatSection />
+        <MeetCandidateSection />
         <GallerySection />
         <NewsSection />
         <PostEarnSection />

@@ -8,34 +8,34 @@ const AboutSection = () => {
   const isInView = useInView(ref, { once: true });
 
   const achievements = [
-    'Oil & Gas Technocrat with 30+ years of experience',
-    'Led infrastructure projects worth ₦80+ billion',
-    'Improved a lot of communities by 300%',
-    'Champion of youth empowerment and job creation across Bauchi State and northern Nigeria',
-    'Trained 200+ Nigerian youths with career-ready skills through the Wunti Al-Khair Foundation',
-    'Advocate for transparent, inclusive, and accountable governance',
+    'Governor of Bauchi State, 2015 to 2019, elected with 654,934 votes',
+    'Senior Advocate of Nigeria (SAN) and former Attorney General of Bauchi State',
+    'Former INEC Resident Electoral Commissioner and National Commissioner for Legal Services',
+    'Member of the National Judicial Council',
+    'Cleared inherited salary arrears and cut his own pay by 50% as governor',
+    '19 new primary health centres and a revived fertilizer blending plant',
   ];
 
   const visionPoints = [
     {
       icon: Target,
-      title: 'Infrastructure Development',
-      description: 'Modern roads, bridges, and digital infrastructure to connect communities and drive economic growth.',
+      title: 'Jobs & Economic Growth',
+      description: "Create jobs and widen opportunity by putting Bauchi's people and natural resources to work.",
     },
     {
       icon: Users,
-      title: 'Community Empowerment',
-      description: 'Skills training, job creation, and small business support to uplift every citizen.',
+      title: 'Agriculture & Farmers',
+      description: 'Strengthen farming, the livelihood of most Bauchi families, with better support for farmers.',
     },
     {
       icon: Lightbulb,
-      title: 'Innovation & Technology',
-      description: 'Smart governance solutions and tech hubs to position our region as a digital leader.',
+      title: 'Infrastructure',
+      description: 'Roads, health centres and schools that connect communities and serve every local government.',
     },
     {
       icon: Award,
-      title: 'Transparent Leadership',
-      description: 'Open governance with regular public reporting and community involvement in decision-making.',
+      title: 'Accountable Leadership',
+      description: 'Disciplined management of public resources and a government that answers to the people.',
     },
   ];
 
@@ -67,8 +67,8 @@ const AboutSection = () => {
                 transition={{ delay: 0.3, duration: 0.6 }}
                 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6"
               >
-                Engineering Progress,
-                <span className="text-blue-600 block">Building Tomorrow</span>
+                Experience. Service.
+                <span className="text-blue-600 block">Results.</span>
               </motion.h2>
 
               <motion.p
@@ -77,11 +77,7 @@ const AboutSection = () => {
                 transition={{ delay: 0.4, duration: 0.6 }}
                 className="text-lg text-gray-600 mb-8 leading-relaxed"
               >
-                Dr. Bala Maijama'a Wunti brings over three decades of oil and gas expertise,
-                strategic leadership, and genuine community service to the people of Bauchi State.
-                With a proven track record of delivering results on both the national and global stage 
-                and a heart deeply rooted in the welfare of ordinary citizens,
-                he is ready to transform Bauchi into a state where every person truly thrives.
+                Barr. Mohammed Abdullahi Abubakar, SAN, popularly known as M.A., is a lawyer who rose through the Bauchi State civil service to become Attorney General and Commissioner for Justice. He went on to serve at INEC and on the National Judicial Council before the people of Bauchi elected him Governor in 2015. He is now seeking the governorship again in 2027.
               </motion.p>
 
               {/* Achievements List */}
@@ -104,6 +100,9 @@ const AboutSection = () => {
                   </motion.div>
                 ))}
               </motion.div>
+              <p className="text-sm text-gray-500 -mt-4 mb-8">
+                Record in office as reported by his 2015 to 2019 administration.
+              </p>
 
               <motion.button
                 initial={{ opacity: 0, x: -30 }}
@@ -128,8 +127,9 @@ const AboutSection = () => {
             >
               <div className="relative">
                 <img
-                  src="/images/thewhite.jpg"
-                  alt="Dr. Bala Maijama'a Wunti"
+                  src="/images/ma6.jpeg"
+                  alt="Barr. Mohammed Abdullahi Abubakar, SAN"
+                  style={{ objectPosition: 'center 35%' }}
                   className="w-full h-[600px] object-cover rounded-3xl shadow-2xl"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-blue-900/20 to-transparent rounded-3xl" />
@@ -141,8 +141,8 @@ const AboutSection = () => {
                   transition={{ delay: 1, duration: 0.6 }}
                   className="absolute top-6 right-6 bg-white/95 backdrop-blur-sm p-4 rounded-2xl shadow-xl"
                 >
-                  <div className="text-2xl font-bold text-blue-600">30+</div>
-                  <div className="text-sm text-gray-600">Years Experience</div>
+                  <div className="text-2xl font-bold text-blue-600">SAN</div>
+                  <div className="text-sm text-gray-600">Senior Advocate of Nigeria</div>
                 </motion.div>
 
                 <motion.div
@@ -151,8 +151,8 @@ const AboutSection = () => {
                   transition={{ delay: 1.2, duration: 0.6 }}
                   className="absolute bottom-6 left-6 bg-white/95 backdrop-blur-sm p-4 rounded-2xl shadow-xl"
                 >
-                  <div className="text-2xl font-bold text-green-600">₦80B+</div>
-                  <div className="text-sm text-gray-600">Projects Delivered</div>
+                  <div className="text-2xl font-bold text-green-600">4 yrs</div>
+                  <div className="text-sm text-gray-600">Governor, 2015–2019</div>
                 </motion.div>
               </div>
             </motion.div>

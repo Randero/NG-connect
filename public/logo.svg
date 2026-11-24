@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" width="72" height="72" role="img" aria-label="M.A. Connect logo">
+  <defs>
+    <linearGradient id="maBg" x1="8" y1="6" x2="64" y2="68" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1d4ed8"/>
+      <stop offset="1" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <circle cx="36" cy="36" r="35" fill="url(#maBg)"/>
+  <circle cx="36" cy="36" r="33.5" fill="none" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.5"/>
+  <!-- M -->
+  <path d="M15 46 V27 L25 40 L35 27 V46" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- A, shaped like a person with a head above -->
+  <path d="M39 46 L48.5 27 L58 46 M43.5 40 H53.5" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="48.5" cy="19.5" r="3.8" fill="#fbbf24"/>
+  <!-- connection arc -->
+  <path d="M16 54.5 Q36 63 56 54.5" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+</svg>

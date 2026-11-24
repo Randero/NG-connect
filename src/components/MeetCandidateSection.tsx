@@ -1,49 +1,54 @@
 import React from 'react';
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
-import { User, Target, Building, Users } from 'lucide-react';
+import { User, Scale, Landmark, Megaphone, Flag } from 'lucide-react';
 
-const MeetKombatSection = () => {
+const MeetCandidateSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true });
 
-  const kombatProfiles = [
+  // `position` is the CSS object-position used to keep faces framed inside the card.
+  const profiles = [
     {
       id: 1,
-      image: "/images/fada.png",
-      title: "Visionary Leader",
-      description: "Leading with integrity and a clear vision for progress. Engineering minds and building solutions that transform communities through innovative infrastructure development.",
-      icon: Target,
+      image: "/images/ma5.jpeg",
+      position: "center 15%",
+      title: "Lawyer & Public Servant",
+      description: "A Senior Advocate of Nigeria whose career spans the Bauchi civil service, the office of Attorney General, INEC and the National Judicial Council.",
+      icon: Scale,
       gradient: "from-blue-600 to-blue-800"
     },
     {
       id: 2,
-      image: "/images/theblue.png",
-      title: "Community Champion",
-      description: "Dedicated to serving the people with unwavering commitment. Building bridges between diverse communities and fostering unity through inclusive governance and development.",
-      icon: Users,
-      gradient: "from-purple-600 to-purple-800"
-    },
-    {
-      id: 3,
-      image: "/images/guy.png",
-      title: "Engineering Excellence",
-      description: "Technical expertise meets practical solutions. Applying engineering principles to create sustainable infrastructure that drives economic growth and improves quality of life.",
-      icon: Building,
+      image: "/images/ma1.jpeg",
+      position: "center 30%",
+      title: "Governor, 2015 to 2019",
+      description: "Led Bauchi State for four years, with work on salaries, primary health centres, roads and farming.",
+      icon: Landmark,
       gradient: "from-green-600 to-green-800"
     },
     {
+      id: 3,
+      image: "/images/ma3.jpeg",
+      position: "center 20%",
+      title: "A Voice for Bauchi",
+      description: "Speaking for the priorities of the people: jobs, farming and a stronger economy for every community.",
+      icon: Megaphone,
+      gradient: "from-purple-600 to-purple-800"
+    },
+    {
       id: 4,
-      image: "/images/connection.png",
-      title: "Progressive Innovator",
-      description: "Pioneering new approaches to governance and development. Leveraging technology and modern methodologies to create efficient, transparent, and citizen-centered public services.",
-      icon: User,
+      image: "/images/ma2.jpeg",
+      position: "center 20%",
+      title: "Candidate for 2027",
+      description: "Collected the APC governorship nomination form and won the party primary. Now asking Bauchi for its mandate.",
+      icon: Flag,
       gradient: "from-orange-600 to-orange-800"
     }
   ];
 
   return (
-    <section id="meet-kombat" className="py-20 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 relative overflow-hidden">
+    <section id="meet-candidate" className="py-20 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 relative overflow-hidden">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute inset-0" style={{
@@ -67,32 +72,31 @@ const MeetKombatSection = () => {
             className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-blue-500/20 to-purple-500/20 backdrop-blur-sm border border-blue-400/30 text-blue-300 rounded-full font-semibold mb-8"
           >
             <User className="w-5 h-5 mr-2" />
-            Meet Bala Wunti
+            Meet M.A.
           </motion.div>
-          
+
           <motion.h2
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.4, duration: 0.8 }}
             className="text-4xl md:text-6xl font-bold text-white mb-6"
           >
-            Dr. Bala Maijama'a
-            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">Wunti</span>
+            Barr. Mohammed Abdullahi
+            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-green-400">Abubakar, SAN</span>
           </motion.h2>
-          
+
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.6, duration: 0.6 }}
             className="text-xl text-slate-300 max-w-4xl mx-auto leading-relaxed"
           >
-            A multifaceted leader combining engineering expertise with visionary governance. 
-            Discover the different aspects of a leader committed to progress, innovation, and community development.
+            A lawyer, public servant and former governor. Get to know the man asking Bauchi for its mandate in 2027.
           </motion.p>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {kombatProfiles.map((profile, index) => (
+          {profiles.map((profile, index) => (
             <motion.div
               key={profile.id}
               initial={{ opacity: 0, y: 60, rotateY: -15 }}
@@ -101,17 +105,18 @@ const MeetKombatSection = () => {
               whileHover={{ y: -10, scale: 1.02 }}
               className="group relative"
             >
-              <div className="relative h-80 rounded-2xl overflow-hidden shadow-2xl bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700">
+              <div className="relative min-h-[22rem] rounded-2xl overflow-hidden shadow-2xl bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700">
                 {/* Image Container */}
                 <div className="relative h-48 overflow-hidden">
                   <motion.img
                     src={profile.image}
                     alt={profile.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 brightness-125 contrast-110"
+                    style={{ objectPosition: profile.position }}
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                     whileHover={{ scale: 1.1 }}
                   />
                   <div className={`absolute inset-0 bg-gradient-to-t ${profile.gradient} opacity-0 group-hover:opacity-10 transition-opacity duration-300`} />
-                  
+
                   {/* Icon Overlay */}
                   <motion.div
                     initial={{ scale: 0, rotate: -180 }}
@@ -133,7 +138,7 @@ const MeetKombatSection = () => {
                   >
                     {profile.title}
                   </motion.h3>
-                  
+
                   <motion.p
                     initial={{ opacity: 0, x: -20 }}
                     animate={isInView ? { opacity: 1, x: 0 } : {}}
@@ -145,7 +150,7 @@ const MeetKombatSection = () => {
                 </div>
 
                 {/* Hover Glow Effect */}
-                <div className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-t ${profile.gradient} mix-blend-overlay rounded-2xl`} />
+                <div className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-t ${profile.gradient} mix-blend-overlay rounded-2xl pointer-events-none`} />
               </div>
 
               {/* Floating Elements */}
@@ -157,7 +162,7 @@ const MeetKombatSection = () => {
               <motion.div
                 animate={{ y: [0, 10, 0] }}
                 transition={{ duration: 4, repeat: Infinity, delay: index * 0.7 }}
-                className="absolute -bottom-2 -right-2 w-6 h-6 bg-purple-400 rounded-full opacity-40"
+                className="absolute -bottom-2 -right-2 w-6 h-6 bg-green-400 rounded-full opacity-40"
               />
             </motion.div>
           ))}
@@ -175,4 +180,4 @@ const MeetKombatSection = () => {
   );
 };
 
-export default MeetKombatSection;
+export default MeetCandidateSection;

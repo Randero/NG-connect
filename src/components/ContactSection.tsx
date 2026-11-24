@@ -171,8 +171,7 @@ const ContactSection = () => {
       icon: Phone,
       title: 'Phone',
       links: [
-        { label: '+234 806 060 2100', href: 'tel:+2348060602100' },
-        { label: '+234 813 700 6617', href: 'tel:+2348137006617' },
+        { label: '+234 806 060 2110', href: 'tel:+2348060602110' },
       ],
       description: 'Available 24/7'
     },
@@ -180,15 +179,15 @@ const ContactSection = () => {
       icon: Mail,
       title: 'Email',
       links: [
-        { label: 'officialbalawunticampaigns@gmail.com', href: 'mailto:officialbalawunticampaigns@gmail.com' },
+        { label: 'maconnectbauchicampaign@gmail.com', href: 'mailto:maconnectbauchicampaign@gmail.com' },
       ],
       description: 'Response within 24hrs'
     },
     {
       icon: MapPin,
       title: 'Office',
-      links: [{ label: 'Campaign Headquarters' }],
-      description: 'Bauchi, Nigeria'
+      links: [{ label: 'Campaign Office' }],
+      description: 'GRA, Bauchi, Bauchi State'
     }
   ];
 

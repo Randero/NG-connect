@@ -1642,7 +1642,7 @@ const AdminDashboard = () => {
                               </Badge>
                               <div className="flex items-center space-x-2">
                                 <Button size="sm" variant="outline" asChild>
-                                  <a href={`mailto:${submission.email}?subject=${encodeURIComponent('Re: your message to the Wunti campaign')}`}>
+                                  <a href={`mailto:${submission.email}?subject=${encodeURIComponent('Re: your message to the M.A. Connect campaign')}`}>
                                     <Mail className="w-3 h-3 mr-1" />
                                     Reply
                                   </a>

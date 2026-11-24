@@ -52,6 +52,6 @@ export const isValidPostUrl = (url: string, platform: string): boolean => {
   }
 };
 
-export const CAMPAIGN_HASHTAGS = ['#BalaWunti', '#WuntiForBauchi', '#Bauchi2027'];
+export const CAMPAIGN_HASHTAGS = ['#MABauchi2027', '#BauchiForMA', '#Bauchi2027'];
 
-export const CAMPAIGN_TEXT = "Supporting Dr. Bala Maijama'a Wunti for a better Bauchi!";
+export const CAMPAIGN_TEXT = 'Bauchi for M.A.! Supporting Barr. Mohammed Abdullahi Abubakar, SAN, for Governor of Bauchi State, 2027.';

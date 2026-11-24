@@ -34,44 +34,49 @@ const GallerySection = () => {
     }
   };
 
-  // Shown only until admins upload gallery images. Uses the campaign's own photos with
-  // neutral captions (no policy claims or stock imagery).
+  // Shown only until admins upload gallery images. `position` keeps faces framed when a photo is cropped.
   const defaultImages = [
     {
       id: 'default-1',
-      image_url: '/images/fada.png',
-      title: "Dr. Bala Maijama'a Wunti",
-      description: 'Campaign photo.'
+      image_url: '/images/ma4.jpeg',
+      position: 'center 10%',
+      title: 'Barr. Mohammed Abdullahi Abubakar, SAN',
+      description: 'Bauchi 2027 campaign.'
     },
     {
       id: 'default-2',
-      image_url: '/images/fadacapacity.jpg',
-      title: 'In Traditional Attire',
-      description: "A portrait of Dr. Bala Maijama'a Wunti."
+      image_url: '/images/ma3.jpeg',
+      position: 'center 20%',
+      title: 'On the Campaign Trail',
+      description: 'Addressing a campaign gathering.'
     },
     {
       id: 'default-3',
-      image_url: '/images/leedfada2.jpg',
-      title: 'Traditional Procession',
-      description: 'Dr. Wunti arriving on horseback, escorted by traditional attendants.'
+      image_url: '/images/ma2.jpeg',
+      position: 'center 20%',
+      title: 'Picking Up the Nomination Form',
+      description: 'Collecting the APC governorship nomination form for the 2027 election.'
     },
     {
       id: 'default-4',
-      image_url: '/images/redcapacity.jpg',
-      title: 'Community Gathering',
-      description: 'Meeting with community members at an event.'
+      image_url: '/images/ma1.jpeg',
+      position: 'center 30%',
+      title: 'Addressing the People',
+      description: 'Speaking at a public event.'
     },
     {
       id: 'default-5',
-      image_url: '/images/theblue.png',
-      title: 'Campaign Photo',
-      description: 'Campaign photo.'
+      image_url: '/images/ma6.jpeg',
+      position: 'center 35%',
+      title: 'At a Public Event',
+      description: 'Among well-wishers and officials at a public event.'
     },
     {
       id: 'default-6',
-      image_url: '/images/guy.png',
-      title: 'Campaign Photo',
-      description: 'Campaign photo.'
+      image_url: '/images/ma5.jpeg',
+      position: 'center 15%',
+      title: 'Governor of Bauchi State',
+      description: 'Portrait from his 2015 to 2019 term.'
     }
   ];
 
@@ -149,6 +154,7 @@ const GallerySection = () => {
                     transition={{ duration: 0.6 }}
                     src={images[currentImageIndex]?.image_url}
                     alt={images[currentImageIndex]?.title}
+                    style={{ objectPosition: images[currentImageIndex]?.position || 'center' }}
                     className="w-full h-full object-cover"
                   />
                   
@@ -229,6 +235,7 @@ const GallerySection = () => {
                       <img
                         src={image.image_url}
                         alt={image.title}
+                        style={{ objectPosition: image.position || 'center' }}
                         className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                       />
                       

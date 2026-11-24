@@ -5,6 +5,7 @@ import { Menu, X, User, LogIn, UserPlus, Zap, LogOut } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
+import { Logo } from '@/components/Logo';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -23,7 +24,7 @@ const Navbar = () => {
   const navItems = [
     { name: 'Home', href: '#home' },
     { name: 'About', href: '#about' },
-    { name: 'Vision', href: '#meet-kombat' },
+    { name: 'Meet M.A.', href: '#meet-candidate' },
     { name: 'Contact', href: '#contact' },
   ];
 
@@ -44,23 +45,21 @@ const Navbar = () => {
             whileHover={{ scale: 1.05 }}
             className="flex items-center space-x-3"
           >
-            <div className="w-10 h-10 bg-gradient-to-r from-blue-600 to-blue-500 rounded-full flex items-center justify-center">
-              <span className="text-white font-bold text-lg">BW</span>
-            </div>
+            <Logo size={44} />
             <div className="hidden sm:block">
-              <h1 className="text-xl font-bold text-gray-900">Wunti Connect</h1>
-              <p className="text-xs text-gray-600">Building Tomorrow</p>
+              <h1 className={`text-xl font-bold whitespace-nowrap transition-colors ${isScrolled ? 'text-gray-900' : 'text-white'}`}>M.A. Connect</h1>
+              <p className={`text-xs whitespace-nowrap transition-colors ${isScrolled ? 'text-gray-600' : 'text-blue-100'}`}>Bauchi for M.A.</p>
             </div>
           </motion.div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden lg:flex items-center space-x-8">
             {navItems.map((item) => (
               <motion.a
                 key={item.name}
                 href={item.href}
                 whileHover={{ y: -2 }}
-                className="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-200"
+                className={`font-medium whitespace-nowrap transition-colors duration-200 ${isScrolled ? 'text-gray-700 hover:text-blue-600' : 'text-white/90 hover:text-white'}`}
               >
                 {item.name}
               </motion.a>
@@ -68,7 +67,7 @@ const Navbar = () => {
           </div>
 
           {/* Action Buttons */}
-          <div className="hidden md:flex items-center space-x-4">
+          <div className="hidden lg:flex items-center space-x-4">
             {user ? (
               <div className="flex items-center space-x-4">
                 <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
@@ -121,7 +120,7 @@ const Navbar = () => {
           {/* Mobile Menu Button */}
           <motion.button
             whileTap={{ scale: 0.95 }}
-            className="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors"
+            className="lg:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             {isMobileMenuOpen ? (
@@ -140,7 +139,7 @@ const Navbar = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-white/95 backdrop-blur-md border-t border-gray-200"
+            className="lg:hidden bg-white/95 backdrop-blur-md border-t border-gray-200"
           >
             <div className="px-4 py-6 space-y-4">
               {navItems.map((item) => (

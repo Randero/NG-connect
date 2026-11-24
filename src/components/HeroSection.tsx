@@ -9,25 +9,28 @@ const HeroSection = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const navigate = useNavigate();
 
-  // Placeholder candidate photos - in production, these would be high-res photos
+  // Campaign photos. `position` is the CSS object-position that keeps the face framed in the card.
   const candidatePhotos = [
     {
       id: 1,
-      src: "/images/fada.png",
-      title: "Leadership Vision",
-      description: "Building tomorrow's infrastructure today"
+      src: "/images/ma4.jpeg",
+      position: "center 10%",
+      title: "Experience",
+      description: "Governor of Bauchi State, 2015 to 2019"
     },
     {
       id: 2,
-      src: "/images/theblue.png",
-      title: "Community Focus",
-      description: "Serving the people with dedication and integrity"
+      src: "/images/ma1.jpeg",
+      position: "center 30%",
+      title: "Service",
+      description: "A career in law and public service"
     },
     {
       id: 3,
-      src: "/images/guy.png",
-      title: "Engineering Excellence",
-      description: "Technical expertise for practical solutions"
+      src: "/images/ma6.jpeg",
+      position: "center 35%",
+      title: "Results",
+      description: "Ready to serve Bauchi again"
     }
   ];
 
@@ -90,14 +93,14 @@ const HeroSection = () => {
               transition={{ delay: 0.4, duration: 0.8 }}
               className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
             >
-              Dr. Bala Maijama'a 
+              Barr. Mohammed Abdullahi 
               <motion.span 
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.8, duration: 0.8, type: "spring" }}
                 className="block font-extrabold text-yellow-400"
               >
-                Wunti
+                Abubakar, SAN
               </motion.span>
             </motion.h1>
 
@@ -107,7 +110,7 @@ const HeroSection = () => {
               transition={{ delay: 0.6, duration: 0.6 }}
               className="text-xl text-blue-100 mb-8 max-w-2xl"
             >
-              Powering Nigeria's energy future, uplifting communities, and creating opportunities for every citizen of Bauchi. Join the movement for real and lasting change.
+              Former Governor of Bauchi State (2015 to 2019) and Senior Advocate of Nigeria, seeking your mandate for 2027. Join the movement and stand with Bauchi for M.A.
 
             </motion.p>
 
@@ -133,7 +136,7 @@ const HeroSection = () => {
                 onClick={() => navigate('/auth')}
                 size="lg"
                 variant="outline"
-                className="border-2 border-white text-white hover:bg-white hover:text-blue-600 px-8 py-4 rounded-full font-bold text-lg transition-all duration-200"
+                className="bg-transparent border-2 border-white text-white hover:bg-white hover:text-blue-600 px-8 py-4 rounded-full font-bold text-lg transition-all duration-200"
               >
                 <Users className="w-5 h-5 mr-2" />
                 Join Movement
@@ -148,8 +151,8 @@ const HeroSection = () => {
               className="flex items-center justify-center lg:justify-start space-x-8 mt-8 text-white/80"
             >
               <div className="text-center">
-                <div className="text-2xl font-bold">30+</div>
-                <div className="text-sm">Years Experience</div>
+                <div className="text-2xl font-bold">4 yrs</div>
+                <div className="text-sm">Governor, 2015–2019</div>
               </div>
               <div className="text-center">
                 <div className="text-2xl font-bold">3</div>
@@ -184,6 +187,7 @@ const HeroSection = () => {
                     <img
                       src={candidatePhotos[currentSlide].src}
                       alt={candidatePhotos[currentSlide].title}
+                      style={{ objectPosition: candidatePhotos[currentSlide].position }}
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />

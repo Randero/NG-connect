@@ -4,6 +4,7 @@ import { Facebook, Instagram, Twitter, Mail, Phone, MapPin, ArrowRight } from 'l
 import { Button } from '@/components/ui/button';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
+import { Logo } from '@/components/Logo';
 
 const Footer = () => {
   const navigate = useNavigate();
@@ -67,12 +68,23 @@ const Footer = () => {
             className="lg:col-span-2"
           >
             <div className="flex items-center space-x-3 mb-6">
-              <div className="w-12 h-12 bg-gradient-to-r from-blue-600 to-blue-500 rounded-full flex items-center justify-center">
-                <span className="text-white font-bold text-lg">BW</span>
-              </div>
+              <Logo size={48} />
               <div>
-                <h2 className="text-2xl font-bold">Dr. Bala Maijama'a Wunti</h2>
-                <p className="text-blue-300">Building Tomorrow Together</p>
+                <h2 className="text-2xl font-bold">M.A. Connect</h2>
+                <p className="text-blue-300">Bauchi for M.A.</p>
+              </div>
+            </div>
+
+            <div className="flex items-center space-x-4 mb-6">
+              <img
+                src="/images/ma4.jpeg"
+                alt="Barr. Mohammed Abdullahi Abubakar, SAN"
+                style={{ objectPosition: 'center 10%' }}
+                className="w-16 h-16 rounded-full object-cover ring-2 ring-white/30"
+              />
+              <div>
+                <p className="font-semibold">Barr. Mohammed Abdullahi Abubakar, SAN</p>
+                <p className="text-sm text-gray-300">Bauchi State Governorship, 2027</p>
               </div>
             </div>
             
@@ -155,15 +167,15 @@ const Footer = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="flex items-center space-x-3">
               <MapPin className="w-5 h-5 text-blue-400" />
-              <span className="text-gray-300">Campaign Headquarters, Bauchi, Nigeria</span>
+              <span className="text-gray-300">Campaign Office, GRA, Bauchi, Nigeria</span>
             </div>
             <div className="flex items-center space-x-3">
               <Phone className="w-5 h-5 text-blue-400" />
-              <span className="text-gray-300">+2348060602100, +2348137006617</span>
+              <a href="tel:+2348060602110" className="text-gray-300 hover:text-white">+234 806 060 2110</a>
             </div>
             <div className="flex items-center space-x-3">
               <Mail className="w-5 h-5 text-blue-400" />
-              <span className="text-gray-300">officialbalawunticampaigns@gmail.com</span>
+              <a href="mailto:maconnectbauchicampaign@gmail.com" className="text-gray-300 hover:text-white break-words">maconnectbauchicampaign<wbr />@gmail.com</a>
             </div>
           </div>
         </motion.div>
@@ -179,7 +191,7 @@ const Footer = () => {
               transition={{ duration: 0.6 }}
               className="text-gray-300 text-sm"
             >
-              © {new Date().getFullYear()} Bala Wunti Campaign. All rights reserved.
+              © {new Date().getFullYear()} M.A. Connect. All rights reserved. Photo credit: Sammer Photography.
             </motion.p>
             <motion.p
               initial={{ opacity: 0 }}
@@ -187,8 +199,7 @@ const Footer = () => {
               transition={{ delay: 0.2, duration: 0.6 }}
               className="text-gray-300 text-sm mt-4 md:mt-0"
             >
-              Powered by AV CYBER TECH 
-            </motion.p>
+              Powered by AI CYBER TECH</motion.p>
           </div>
         </div>
       </div>
