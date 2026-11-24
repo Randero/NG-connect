@@ -1,12 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" width="72" height="72">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <defs>
-    <linearGradient id="maBg" x1="8" y1="6" x2="64" y2="68" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#1d4ed8"/>
-      <stop offset="1" stop-color="#059669"/>
+    <linearGradient id="faviconBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0f2a6b"/>
+      <stop offset="1" stop-color="#1d4ed8"/>
     </linearGradient>
   </defs>
-  <circle cx="36" cy="36" r="35" fill="url(#maBg)"/>
-  <path d="M15 46 V27 L25 40 L35 27 V46" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M39 46 L48.5 27 L58 46 M43.5 40 H53.5" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="48.5" cy="19.5" r="4" fill="#fbbf24"/>
+  <rect width="64" height="64" rx="14" fill="url(#faviconBg)"/>
+  <!-- M -->
+  <path d="M9 42 V17 L18 30 L27 17 V42" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- A -->
+  <path d="M36 42 L45.5 17 L55 42 M40.5 34 H50.5" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- gold underline -->
+  <rect x="11" y="49" width="42" height="5" rx="2.5" fill="#fbbf24"/>
 </svg>

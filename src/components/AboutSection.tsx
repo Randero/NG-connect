@@ -77,7 +77,11 @@ const AboutSection = () => {
                 transition={{ delay: 0.4, duration: 0.6 }}
                 className="text-lg text-gray-600 mb-8 leading-relaxed"
               >
-                Barr. Mohammed Abdullahi Abubakar, SAN, popularly known as M.A., is a lawyer who rose through the Bauchi State civil service to become Attorney General and Commissioner for Justice. He went on to serve at INEC and on the National Judicial Council before the people of Bauchi elected him Governor in 2015. He is now seeking the governorship again in 2027.
+                Barr. Mohammed Abdullahi Abubakar, SAN, brings decades of legal expertise,
+                strategic leadership, and genuine public service to the people of Bauchi State.
+                With a proven track record of delivering results in government
+                and a heart deeply rooted in the welfare of ordinary citizens,
+                he is ready to transform Bauchi into a state where every person truly thrives.
               </motion.p>
 
               {/* Achievements List */}

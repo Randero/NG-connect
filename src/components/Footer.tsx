@@ -191,7 +191,7 @@ const Footer = () => {
               transition={{ duration: 0.6 }}
               className="text-gray-300 text-sm"
             >
-              © {new Date().getFullYear()} M.A. Connect. All rights reserved. Photo credit: Sammer Photography.
+              © {new Date().getFullYear()} M.A. Connect. All rights reserved.
             </motion.p>
             <motion.p
               initial={{ opacity: 0 }}
