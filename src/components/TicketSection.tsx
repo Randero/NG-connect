@@ -8,7 +8,7 @@ const TicketSection = () => {
   const isInView = useInView(ref, { once: true });
 
   const people = [
-    { name: campaign.candidate.fullName, role: `${campaign.party.abbr} Candidate for ${campaign.candidate.office}`, photo: campaign.about.portrait },
+    { name: campaign.candidate.fullName, role: `${campaign.party.abbr} Candidate for ${campaign.candidate.office}`, photo: { src: campaign.gallery[0].src, position: campaign.gallery[0].position, alt: campaign.gallery[0].alt } },
     { name: campaign.runningMate.name, role: campaign.runningMate.role, photo: campaign.runningMate.photo },
   ];
 
@@ -66,15 +66,12 @@ const TicketSection = () => {
           transition={{ delay: 0.7, duration: 0.8 }}
           className="mt-14 grid lg:grid-cols-2 rounded-3xl overflow-hidden shadow-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900"
         >
-          <div className="relative min-h-[18rem]">
+          <div className="relative flex items-center justify-center p-6 md:p-10 bg-gradient-to-br from-green-700/30 to-slate-900">
             <img
               src={campaign.runningMateBio.together.src}
               alt={campaign.runningMateBio.together.alt}
-              style={{ objectPosition: campaign.runningMateBio.together.position }}
-              className="absolute inset-0 w-full h-full object-cover"
+              className="max-h-[30rem] w-auto rounded-2xl shadow-2xl ring-1 ring-white/20"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-slate-900/80" />
-            <p className="absolute bottom-4 left-5 right-5 text-sm text-white/90 lg:hidden">{campaign.runningMateBio.together.caption}</p>
           </div>
           <div className="p-8 md:p-10 flex flex-col justify-center">
             <p className="text-blue-300 font-semibold text-sm uppercase tracking-wide mb-2">{campaign.runningMateBio.heading}</p>

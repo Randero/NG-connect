@@ -1,12 +1,13 @@
 // Single source of truth for everything specific to the candidate / campaign.
 // To reuse this site for another campaign, edit this file and the images in public/campaigns/.
-// NOTE: photos and the party logo below are PLACEHOLDERS until the real files are supplied.
+// Claims about the candidate are worded "reported" where they come from press or supporters.
 import { Scale, Landmark, Megaphone, Flag, Shield, Users, Lightbulb, Eye, Sprout, HeartHandshake } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 export interface Img { src: string; position: string; alt: string }
 
-const p = (n: number, alt: string, position = 'center 30%'): Img => ({ src: `/campaigns/niger/portrait-${n}.svg`, position, alt });
+/** Image in public/campaigns/niger/. `position` is the CSS object-position that keeps faces framed. */
+const img = (file: string, alt: string, position = 'center 25%'): Img => ({ src: `/campaigns/niger/${file}`, position, alt });
 
 export const campaign = {
   id: 'niger',
@@ -26,58 +27,61 @@ export const campaign = {
     office: 'Governor',
     year: '2027',
   },
-  runningMate: { name: 'Japhet Pada Samson', role: 'Deputy Governorship Candidate', photo: p(2, 'Japhet Pada Samson', 'center 25%') },
+  runningMate: { name: 'Japhet Pada Samson', role: 'Deputy Governorship Candidate', photo: img('running-mate.jpg', 'Japhet Pada Samson', 'center 20%') },
   hero: {
     badge: 'SDP · Niger State 2027 Campaign',
-    paragraph: 'Senior Advocate of Nigeria and the Social Democratic Party candidate for Governor of Niger State in 2027. Join the movement for a united, accountable and inclusive Niger.',
+    paragraph: 'A Senior Advocate of Nigeria and the Social Democratic Party candidate for Governor of Niger State. Join a movement for unity, accountability and opportunity in every community.',
     stats: [
-      { value: 'SAN', label: 'Senior Advocate of Nigeria' },
+      { value: '₦100m', label: 'Student scholarships (reported)' },
       { value: '3', label: 'Platforms to Earn On' },
       { value: '24 hrs', label: 'Review Time' },
     ],
     slides: [
-      { ...p(1, 'Mohammed Ndarani Mohammed, SAN', 'center 25%'), title: 'Accountability', description: 'Open, answerable leadership for Niger State' },
-      { ...p(3, 'Campaign rally', 'center 30%'), title: 'Unity', description: 'One Niger, across every community' },
-      { ...p(4, 'Youth and women', 'center 35%'), title: 'Opportunity', description: 'Youth and women at the heart of the plan' },
+      { ...img('san-5.jpg', 'Mohammed Ndarani Mohammed, SAN', 'center 22%'), title: 'Integrity', description: 'Legal discipline applied to public service' },
+      { ...img('san-9.jpg', 'Mohammed Ndarani Mohammed, SAN', 'center 22%'), title: 'Service', description: 'Education and empowerment through his foundation' },
+      { ...img('san-7.jpg', 'Supporters at a grassroots rally', 'center 40%'), title: 'Unity', description: 'A movement growing from the grassroots' },
     ],
   },
   meet: {
     badge: 'Meet Ndarani',
-    paragraph: 'A lawyer and Senior Advocate of Nigeria, now the SDP candidate asking Niger State for its mandate in 2027.',
+    paragraph: 'A distinguished lawyer, philanthropist and grassroots leader, now offering himself to Niger State as the SDP candidate for Governor in 2027.',
     cards: [
-      { image: p(1, 'Lawyer', 'center 20%'), title: 'Senior Advocate of Nigeria', description: 'A leading member of the Nigerian bar, bringing legal discipline and a respect for due process to public life.', icon: Scale, gradient: 'from-blue-600 to-blue-800' },
-      { image: p(2, 'Ticket', 'center 25%'), title: 'The SDP Ticket', description: 'Running for Governor with Japhet Pada Samson as deputy governorship candidate.', icon: Landmark, gradient: 'from-green-600 to-green-800' },
-      { image: p(3, 'Grassroots', 'center 20%'), title: 'Grassroots Mobilisation', description: 'A campaign built from the ground up: wards, communities and local government areas.', icon: Megaphone, gradient: 'from-purple-600 to-purple-800' },
-      { image: p(4, 'Candidate', 'center 20%'), title: 'Candidate for 2027', description: 'Standing for the SDP in the 2027 Niger State governorship election, with issue-based politics.', icon: Flag, gradient: 'from-orange-600 to-orange-800' },
+      { image: img('san-2.jpg', 'Mohammed Ndarani Mohammed, SAN', 'center 20%'), title: 'Distinguished Advocate', description: 'A Senior Advocate of Nigeria, among the most senior ranks of the Nigerian bar, with a respect for the rule of law and due process.', icon: Scale, gradient: 'from-blue-600 to-blue-800' },
+      { image: img('san-11.jpg', 'The SDP ticket', 'center 30%'), title: 'A Balanced Ticket', description: 'Contesting alongside Japhet Pada Samson, the party’s candidate for Deputy Governor of Niger State.', icon: Landmark, gradient: 'from-green-600 to-green-800' },
+      { image: img('san-3.jpg', 'In conversation with the press', 'center 35%'), title: 'Open and Accessible', description: 'Regularly engages the public and the press, with a campaign built on issues rather than personalities.', icon: Megaphone, gradient: 'from-purple-600 to-purple-800' },
+      { image: img('san-10.jpg', 'SDP campaign poster', 'center 30%'), title: 'Candidate for 2027', description: 'Standing on the SDP platform for a brighter Niger State, with unity and inclusive development at its heart.', icon: Flag, gradient: 'from-orange-600 to-orange-800' },
     ] as { image: Img; title: string; description: string; icon: LucideIcon; gradient: string }[],
   },
   gallery: [
-    { ...p(1, 'Candidate'), title: 'Mohammed Ndarani Mohammed, SAN', description: 'Niger State 2027 campaign (placeholder photo).' },
-    { ...p(3, 'Rally'), title: 'On the Campaign Trail', description: 'Placeholder, to be replaced with campaign photos.' },
-    { ...p(2, 'Ticket'), title: 'The SDP Ticket', description: 'Placeholder, to be replaced with campaign photos.' },
-    { ...p(4, 'Community'), title: 'With the Community', description: 'Placeholder, to be replaced with campaign photos.' },
+    { ...img('san-1.jpg', 'Mohammed Ndarani Mohammed, SAN', 'center top'), title: 'Mohammed Ndarani Mohammed, SAN', description: 'The SDP candidate for Governor of Niger State, 2027.' },
+    { ...img('san-8.jpg', 'Scholarship cheque presentation', 'center 40%'), title: 'Investing in Education', description: 'A ₦100 million scholarship fund for indigent students, presented in Bida in February 2026.' },
+    { ...img('san-7.jpg', 'Grassroots rally', 'center 40%'), title: 'Support from the Grassroots', description: 'Supporters rally with a message of hope and perseverance.' },
+    { ...img('san-3.jpg', 'Press engagement', 'center 35%'), title: 'Engaging the Public', description: 'In conversation with journalists and community leaders.' },
+    { ...img('san-12.jpg', 'Women supporters', 'center 40%'), title: 'Women Show Their Support', description: 'Women leaders affirm their confidence in his leadership.' },
+    { ...img('san-10.jpg', 'SDP campaign poster', 'center 30%'), title: 'A Brighter Niger State Is Possible', description: 'The SDP campaign message for 2027.' },
   ],
   about: {
-    paragraph: 'Mohammed Ndarani Mohammed, SAN, is a Senior Advocate of Nigeria and the Social Democratic Party candidate for Governor of Niger State. His campaign is built on grassroots mobilisation, issue-based politics, unity, accountability and inclusiveness, with the aim of a Niger State where every community and every citizen has a stake.',
+    paragraph: 'Mohammed Ndarani Mohammed, SAN, brings the discipline of the law and a long record of community giving to the race for Government House. His campaign rests on a simple conviction: Niger State will prosper when every community is secure, every child can afford an education and every citizen is treated fairly. He offers experience, integrity and a heart for service.',
     achievements: [
-      'Senior Advocate of Nigeria (SAN)',
-      'Social Democratic Party candidate for Governor of Niger State, 2027',
-      'Running with Japhet Pada Samson as deputy governorship candidate',
-      'Campaign themes: unity, accountability, transparency and inclusiveness',
-      'Committed to empowering the youth and women of Niger State',
+      'Senior Advocate of Nigeria, one of the most senior ranks of the Nigerian bar',
+      'Founder of the Mohammed Ndarani Humanitarian Foundation, which supports education, health, agriculture and the empowerment of women and youth',
+      '₦100 million scholarship fund for indigent tertiary students across eight local government areas, presented in Bida in February 2026 (reported)',
+      'Scholarships for 11 Niger State students, up to postgraduate level (reported)',
+      '₦30 million in relief for victims of the Mokwa flood (reported)',
+      'Backed by women’s and youth coalitions from across Niger State',
     ],
-    footnote: 'Demo content. Biography details are to be confirmed with the campaign before public use.',
-    portrait: p(1, 'Mohammed Ndarani Mohammed, SAN', 'center 25%'),
-    badges: [{ value: 'SAN', label: 'Senior Advocate of Nigeria' }, { value: 'SDP', label: 'Governorship Candidate' }],
+    footnote: 'Giving and endorsements are as reported by the press and supporters. Demo content, to be confirmed by the campaign before public use.',
+    portrait: img('portrait-full.jpg', 'Mohammed Ndarani Mohammed, SAN', 'center 12%'),
+    badges: [{ value: '₦100m', label: 'Education fund (reported)' }, { value: 'SDP', label: 'Governorship Candidate' }],
     visionCards: [
-      { icon: Shield, title: 'Security & Peace', description: 'Safer communities across all 25 local government areas, with the safety of lives and livelihoods first.' },
+      { icon: Shield, title: 'Security & Peace', description: 'Safer communities across all 25 local government areas, with the protection of lives and livelihoods first.' },
       { icon: Users, title: 'Youth & Women', description: 'Real opportunity and a seat at the table for the young people and women of Niger State.' },
       { icon: Eye, title: 'Accountability', description: 'Transparent management of public resources and a government that answers to the people.' },
       { icon: Lightbulb, title: 'Inclusive Governance', description: 'Respect for every community, with leadership that listens and serves all of Niger.' },
     ] as { icon: LucideIcon; title: string; description: string }[],
   },
   agenda: {
-    intro: 'Five themes the campaign has put forward. A full manifesto will be published by the campaign.',
+    intro: 'Five priorities that have shaped the campaign message. A full manifesto will be published by the campaign.',
     pillars: [
       { icon: Shield, title: 'Security & Peace', text: 'Protecting lives and property in every community.' },
       { icon: Users, title: 'Youth & Women Empowerment', text: 'Opportunity, skills and a voice for young people and women.' },
@@ -86,30 +90,29 @@ export const campaign = {
       { icon: Sprout, title: 'Grassroots Development', text: 'Development driven from wards and local communities upward.' },
     ] as { icon: LucideIcon; title: string; text: string }[],
   },
-  // PHOTO SLOTS: swap the `p(n, ...)` placeholders for real photos, e.g. img('sun-3.jpg', alt, position).
   runningMateBio: {
     heading: 'Meet the Running Mate',
-    text: 'Japhet Pada Samson is the Social Democratic Party candidate for Deputy Governor of Niger State, standing alongside Mohammed Ndarani Mohammed, SAN, on the 2027 ticket.',
+    text: 'Japhet Pada Samson is the Social Democratic Party’s candidate for Deputy Governor of Niger State. He stands alongside Mohammed Ndarani Mohammed, SAN, on the 2027 ticket, offering a complementary partnership for the people of Niger State.',
     note: 'A fuller profile will be added once confirmed by the campaign.',
-    together: { ...p(1, 'The SDP ticket together', 'center 30%'), caption: 'Governorship candidate and running mate, together for Niger State.' },
+    together: { ...img('san-11.jpg', 'Mohammed Ndarani Mohammed, SAN, and Japhet Pada Samson, the SDP ticket', 'center top'), caption: 'The SDP ticket for Niger State.' },
   },
   impact: {
     badge: 'Service to the Community',
     title: 'A Record of Giving Back',
-    intro: 'Reported support for education and for families in need, as covered by the press. Figures are as published by the outlets linked.',
+    intro: 'Education and relief support attributed to Mr Ndarani and his foundation. These figures are as reported by the press and are linked to their sources.',
     items: [
-      { icon: 'GraduationCap', figure: '₦100m', title: 'Scholarships for Indigent Students', text: 'The Mohammed Ndarani Humanitarian Foundation (Women Wing) was reported to have donated ₦100 million to sponsor the education of indigent students across the Niger South Senatorial Zone, with the cheque presented in Bida.', source: 'Blueprint', url: 'https://blueprint.ng/ndarani-foundation-donates-n100m-scholarship-to-indigent-students-in-niger-south/' },
-      { icon: 'LifeBuoy', figure: '₦30m', title: 'Relief for Mokwa Flood Victims', text: 'Reported to have donated ₦30 million to victims of the Mokwa flood during a condolence visit, in May 2025.', source: 'Daily Nigerian', url: 'https://dailynigerian.com/mokwa-floods-ndarani-donates-n30m-to-victims/' },
-      { icon: 'Award', figure: '11', title: 'Postgraduate Scholarships', text: 'Reported to have awarded scholarships to 11 Niger State indigenes, up to postgraduate level, through his humanitarian foundation.', source: 'News Agency of Nigeria', url: 'https://nannews.ng/scholarship/' },
+      { icon: 'GraduationCap', figure: '₦100m', title: 'Scholarships for Indigent Students', text: 'Through the Women Wing of the Mohammed Ndarani Humanitarian Foundation, a ₦100 million fund was presented in Bida in February 2026 to support tertiary students from Bida, Lavun, Edati, Mokwa, Agaie, Lapai, Katcha and Gbako. Beneficiaries were reported to receive ₦100,000 each, paid directly into their accounts.', source: 'Blueprint', url: 'https://blueprint.ng/ndarani-foundation-donates-n100m-scholarship-to-indigent-students-in-niger-south/' },
+      { icon: 'LifeBuoy', figure: '₦30m', title: 'Relief for Mokwa Flood Victims', text: 'Reported to have donated ₦30 million to families affected by the Mokwa flood, in the aftermath of the May 2025 disaster.', source: 'Daily Nigerian', url: 'https://dailynigerian.com/mokwa-floods-ndarani-donates-n30m-to-victims/' },
+      { icon: 'Award', figure: '11', title: 'Scholarships up to Postgraduate Level', text: 'Reported to have awarded scholarships to 11 Niger State students at various universities, with a pledge to sponsor some through postgraduate study.', source: 'News Agency of Nigeria', url: 'https://nannews.ng/scholarship/' },
     ],
   },
   highlights: {
     badge: 'Campaign Highlights',
-    title: 'Support is Growing',
+    title: 'Momentum Across Niger State',
     items: [
-      { tag: 'Education', title: '₦100 million scholarship cheque presented in Bida', text: 'Support for indigent students across Niger South through the Mohammed Ndarani Humanitarian Foundation.', image: p(2, 'Scholarship cheque presentation', 'center 30%') },
-      { tag: 'Women', title: 'Women groups stand with Ndarani', text: 'Women leaders have publicly voiced support for his candidacy and his work on inclusion.', image: p(3, 'Women supporters', 'center 30%') },
-      { tag: 'Youth', title: 'Youth groups back the movement', text: 'Young people across Niger State are rallying behind a campaign of unity and opportunity.', image: p(4, 'Youth supporters', 'center 30%') },
+      { tag: 'Education', title: 'A ₦100 Million Investment in Students', text: 'The Mohammed Ndarani Humanitarian Foundation presented a ₦100 million scholarship fund in Bida in February 2026, opening doors for indigent students across the zone.', image: img('san-8.jpg', 'Scholarship cheque presentation in Bida', 'center 45%') },
+      { tag: 'Women', title: 'Women Leaders Affirm Their Confidence', text: 'Women’s groups gathered to express confidence in his leadership, pointing to his support for education, cooperatives and women’s empowerment.', image: img('san-12.jpg', 'Women supporters at a rally', 'center 45%') },
+      { tag: 'Youth', title: 'A Grassroots Movement Gathers Pace', text: 'Supporters took to the streets with a message of hope, while youth and women coalitions from across Niger State pledged to mobilise behind his candidacy.', image: img('san-7.jpg', 'Supporters at a grassroots rally', 'center 40%') },
     ],
   },
   contact: {
