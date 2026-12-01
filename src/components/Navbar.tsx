@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { Logo } from '@/components/Logo';
+import { campaign } from '@/campaign';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -24,7 +25,9 @@ const Navbar = () => {
   const navItems = [
     { name: 'Home', href: '#home' },
     { name: 'About', href: '#about' },
-    { name: 'Meet M.A.', href: '#meet-candidate' },
+    { name: campaign.meet.badge, href: '#meet-candidate' },
+    { name: 'Ticket', href: '#ticket' },
+    { name: 'Agenda', href: '#agenda' },
     { name: 'Contact', href: '#contact' },
   ];
 
@@ -47,8 +50,8 @@ const Navbar = () => {
           >
             <Logo size={44} />
             <div className="hidden sm:block">
-              <h1 className={`text-xl font-bold whitespace-nowrap transition-colors ${isScrolled ? 'text-gray-900' : 'text-white'}`}>M.A. Connect</h1>
-              <p className={`text-xs whitespace-nowrap transition-colors ${isScrolled ? 'text-gray-600' : 'text-blue-100'}`}>Bauchi for M.A.</p>
+              <h1 className={`text-xl font-bold whitespace-nowrap transition-colors ${isScrolled ? 'text-gray-900' : 'text-white'}`}>{campaign.brand.name}</h1>
+              <p className={`text-xs whitespace-nowrap transition-colors ${isScrolled ? 'text-gray-600' : 'text-blue-100'}`}>{campaign.brand.tagline}</p>
             </div>
           </motion.div>
 

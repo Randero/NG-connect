@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { Logo } from '@/components/Logo';
+import { campaign } from '@/campaign';
 
 const Footer = () => {
   const navigate = useNavigate();
@@ -20,6 +21,8 @@ const Footer = () => {
   const quickLinks = [
     { name: 'About', href: '#about' },
     { name: 'Vision', href: '#vision' },
+    { name: 'Ticket', href: '#ticket' },
+    { name: 'Agenda', href: '#agenda' },
     { name: 'Contact', href: '#contact' },
   ];
 
@@ -70,27 +73,26 @@ const Footer = () => {
             <div className="flex items-center space-x-3 mb-6">
               <Logo size={48} />
               <div>
-                <h2 className="text-2xl font-bold">M.A. Connect</h2>
-                <p className="text-blue-300">Bauchi for M.A.</p>
+                <h2 className="text-2xl font-bold">{campaign.brand.name}</h2>
+                <p className="text-blue-300">{campaign.brand.tagline}</p>
               </div>
             </div>
 
             <div className="flex items-center space-x-4 mb-6">
               <img
-                src="/images/ma4.jpeg"
-                alt="Barr. Mohammed Abdullahi Abubakar, SAN"
-                style={{ objectPosition: 'center 10%' }}
+                src={campaign.about.portrait.src}
+                alt={campaign.candidate.fullName}
+                style={{ objectPosition: campaign.about.portrait.position }}
                 className="w-16 h-16 rounded-full object-cover ring-2 ring-white/30"
               />
               <div>
-                <p className="font-semibold">Barr. Mohammed Abdullahi Abubakar, SAN</p>
-                <p className="text-sm text-gray-300">Bauchi State Governorship, 2027</p>
+                <p className="font-semibold">{campaign.candidate.fullName}</p>
+                <p className="text-sm text-gray-300">{campaign.party.abbr} · {campaign.candidate.state} Governorship, {campaign.candidate.year}</p>
               </div>
             </div>
             
             <p className="text-gray-300 leading-relaxed mb-6 max-w-md">
-              Join our movement for transparent governance, sustainable development, and community empowerment. 
-              Together, we can build a better future for everyone.
+              {campaign.footer.blurb}
             </p>
             
             {/* Social Links */}
@@ -167,15 +169,15 @@ const Footer = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="flex items-center space-x-3">
               <MapPin className="w-5 h-5 text-blue-400" />
-              <span className="text-gray-300">Campaign Office, GRA, Bauchi, Nigeria</span>
+              <span className="text-gray-300">{campaign.contact.office}</span>
             </div>
             <div className="flex items-center space-x-3">
               <Phone className="w-5 h-5 text-blue-400" />
-              <a href="tel:+2348060602110" className="text-gray-300 hover:text-white">+234 806 060 2110</a>
+              <a href={campaign.contact.phoneHref} className="text-gray-300 hover:text-white">{campaign.contact.phone}</a>
             </div>
             <div className="flex items-center space-x-3">
               <Mail className="w-5 h-5 text-blue-400" />
-              <a href="mailto:maconnectbauchicampaign@gmail.com" className="text-gray-300 hover:text-white break-words">maconnectbauchicampaign<wbr />@gmail.com</a>
+              <a href={`mailto:${campaign.contact.email}`} className="text-gray-300 hover:text-white break-words">{campaign.contact.email}</a>
             </div>
           </div>
         </motion.div>
@@ -191,7 +193,10 @@ const Footer = () => {
               transition={{ duration: 0.6 }}
               className="text-gray-300 text-sm"
             >
-              © {new Date().getFullYear()} M.A. Connect. All rights reserved.
+              © {new Date().getFullYear()} {campaign.brand.name}. All rights reserved.
+              {campaign.demoMode && (
+                <span className="ml-3 inline-block rounded-full border border-white/30 px-2 py-0.5 text-xs text-gray-200">Demo preview</span>
+              )}
             </motion.p>
             <motion.p
               initial={{ opacity: 0 }}
@@ -199,7 +204,7 @@ const Footer = () => {
               transition={{ delay: 0.2, duration: 0.6 }}
               className="text-gray-300 text-sm mt-4 md:mt-0"
             >
-              Powered by AI CYBER TECH</motion.p>
+              {campaign.footer.credit}</motion.p>
           </div>
         </div>
       </div>

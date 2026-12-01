@@ -1,4 +1,5 @@
 // Single source of truth for Post & Earn rewards, campaign copy and post-link rules.
+import { campaign } from '@/campaign';
 // Platform keys match the values stored in `user_posts.social_platform`.
 
 export type PlatformKey = 'facebook' | 'instagram' | 'twitter';
@@ -52,6 +53,6 @@ export const isValidPostUrl = (url: string, platform: string): boolean => {
   }
 };
 
-export const CAMPAIGN_HASHTAGS = ['#MABauchi2027', '#BauchiForMA', '#Bauchi2027'];
+export const CAMPAIGN_HASHTAGS = campaign.share.hashtags;
 
-export const CAMPAIGN_TEXT = 'Bauchi for M.A.! Supporting Barr. Mohammed Abdullahi Abubakar, SAN, for Governor of Bauchi State, 2027.';
+export const CAMPAIGN_TEXT = campaign.share.text;

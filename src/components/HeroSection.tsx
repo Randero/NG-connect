@@ -4,35 +4,14 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Play, Users, Target, Award, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useNavigate } from 'react-router-dom';
+import { campaign } from '@/campaign';
 
 const HeroSection = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const navigate = useNavigate();
 
   // Campaign photos. `position` is the CSS object-position that keeps the face framed in the card.
-  const candidatePhotos = [
-    {
-      id: 1,
-      src: "/images/ma4.jpeg",
-      position: "center 10%",
-      title: "Experience",
-      description: "Governor of Bauchi State, 2015 to 2019"
-    },
-    {
-      id: 2,
-      src: "/images/ma1.jpeg",
-      position: "center 30%",
-      title: "Service",
-      description: "A career in law and public service"
-    },
-    {
-      id: 3,
-      src: "/images/ma6.jpeg",
-      position: "center 35%",
-      title: "Results",
-      description: "Ready to serve Bauchi again"
-    }
-  ];
+  const candidatePhotos = campaign.hero.slides.map((s, i) => ({ id: i + 1, src: s.src, position: s.position, title: s.title, description: s.description }));
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -84,7 +63,7 @@ const HeroSection = () => {
               className="inline-flex items-center px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full text-white mb-6"
             >
               <Award className="w-4 h-4 mr-2" />
-              <span className="text-sm font-medium">Bauchi 2027 Campaign</span>
+              <span className="text-sm font-medium">{campaign.hero.badge}</span>
             </motion.div>
 
             <motion.h1
@@ -93,14 +72,14 @@ const HeroSection = () => {
               transition={{ delay: 0.4, duration: 0.8 }}
               className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
             >
-              Barr. Mohammed Abdullahi 
-              <motion.span 
+              {campaign.candidate.line1}
+              <motion.span
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.8, duration: 0.8, type: "spring" }}
                 className="block font-extrabold text-white"
               >
-                Abubakar, SAN
+                {campaign.candidate.line2}
               </motion.span>
             </motion.h1>
 
@@ -110,8 +89,7 @@ const HeroSection = () => {
               transition={{ delay: 0.6, duration: 0.6 }}
               className="text-xl text-blue-100 mb-8 max-w-2xl"
             >
-              Former Governor of Bauchi State (2015 to 2019) and Senior Advocate of Nigeria, seeking your mandate for 2027. Join the movement and stand with Bauchi for M.A.
-
+              {campaign.hero.paragraph}
             </motion.p>
 
             <motion.div
@@ -150,18 +128,12 @@ const HeroSection = () => {
               transition={{ delay: 1, duration: 0.6 }}
               className="flex items-center justify-center lg:justify-start space-x-8 mt-8 text-white/80"
             >
-              <div className="text-center">
-                <div className="text-2xl font-bold">4 yrs</div>
-                <div className="text-sm">Governor, 2015–2019</div>
-              </div>
-              <div className="text-center">
-                <div className="text-2xl font-bold">3</div>
-                <div className="text-sm">Platforms to Earn On</div>
-              </div>
-              <div className="text-center">
-                <div className="text-2xl font-bold">24 hrs</div>
-                <div className="text-sm">Review Time</div>
-              </div>
+              {campaign.hero.stats.map((s) => (
+                <div key={s.label} className="text-center">
+                  <div className="text-2xl font-bold">{s.value}</div>
+                  <div className="text-sm">{s.label}</div>
+                </div>
+              ))}
             </motion.div>
           </motion.div>
 

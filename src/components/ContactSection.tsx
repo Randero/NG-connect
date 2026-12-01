@@ -9,6 +9,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { successToast, errorToast } from '@/components/ui/enhanced-toast';
 import { supabase } from '@/integrations/supabase/client';
+import { campaign } from '@/campaign';
 
 const ContactSection = () => {
   const ref = useRef(null);
@@ -171,23 +172,23 @@ const ContactSection = () => {
       icon: Phone,
       title: 'Phone',
       links: [
-        { label: '+234 806 060 2110', href: 'tel:+2348060602110' },
+        { label: campaign.contact.phone, href: campaign.contact.phoneHref },
       ],
-      description: 'Available 24/7'
+      description: 'Demo placeholder number'
     },
     {
       icon: Mail,
       title: 'Email',
       links: [
-        { label: 'maconnectbauchicampaign@gmail.com', href: 'mailto:maconnectbauchicampaign@gmail.com' },
+        { label: campaign.contact.email, href: `mailto:${campaign.contact.email}` },
       ],
-      description: 'Response within 24hrs'
+      description: 'Demo placeholder address'
     },
     {
       icon: MapPin,
       title: 'Office',
       links: [{ label: 'Campaign Office' }],
-      description: 'GRA, Bauchi, Bauchi State'
+      description: campaign.contact.office.replace('Campaign Office, ', '')
     }
   ];
 

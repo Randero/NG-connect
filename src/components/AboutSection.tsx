@@ -1,43 +1,15 @@
 
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
-import { Target, Users, Lightbulb, Award, ArrowRight, CheckCircle } from 'lucide-react';
+import { Award, ArrowRight, CheckCircle } from 'lucide-react';
+import { campaign } from '@/campaign';
 
 const AboutSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true });
 
-  const achievements = [
-    'Governor of Bauchi State, 2015 to 2019, elected with 654,934 votes',
-    'Senior Advocate of Nigeria (SAN) and former Attorney General of Bauchi State',
-    'Former INEC Resident Electoral Commissioner and National Commissioner for Legal Services',
-    'Member of the National Judicial Council',
-    'Cleared inherited salary arrears and cut his own pay by 50% as governor',
-    '19 new primary health centres and a revived fertilizer blending plant',
-  ];
-
-  const visionPoints = [
-    {
-      icon: Target,
-      title: 'Jobs & Economic Growth',
-      description: "Create jobs and widen opportunity by putting Bauchi's people and natural resources to work.",
-    },
-    {
-      icon: Users,
-      title: 'Agriculture & Farmers',
-      description: 'Strengthen farming, the livelihood of most Bauchi families, with better support for farmers.',
-    },
-    {
-      icon: Lightbulb,
-      title: 'Infrastructure',
-      description: 'Roads, health centres and schools that connect communities and serve every local government.',
-    },
-    {
-      icon: Award,
-      title: 'Accountable Leadership',
-      description: 'Disciplined management of public resources and a government that answers to the people.',
-    },
-  ];
+  const achievements = campaign.about.achievements;
+  const visionPoints = campaign.about.visionCards;
 
   return (
     <section id="about" className="py-20 bg-white">
@@ -77,11 +49,7 @@ const AboutSection = () => {
                 transition={{ delay: 0.4, duration: 0.6 }}
                 className="text-lg text-gray-600 mb-8 leading-relaxed"
               >
-                Barr. Mohammed Abdullahi Abubakar, SAN, brings decades of legal expertise,
-                strategic leadership, and genuine public service to the people of Bauchi State.
-                With a proven track record of delivering results in government
-                and a heart deeply rooted in the welfare of ordinary citizens,
-                he is ready to transform Bauchi into a state where every person truly thrives.
+                {campaign.about.paragraph}
               </motion.p>
 
               {/* Achievements List */}
@@ -105,7 +73,7 @@ const AboutSection = () => {
                 ))}
               </motion.div>
               <p className="text-sm text-gray-500 -mt-4 mb-8">
-                Record in office as reported by his 2015 to 2019 administration.
+                {campaign.about.footnote}
               </p>
 
               <motion.button
@@ -131,9 +99,9 @@ const AboutSection = () => {
             >
               <div className="relative">
                 <img
-                  src="/images/ma6.jpeg"
-                  alt="Barr. Mohammed Abdullahi Abubakar, SAN"
-                  style={{ objectPosition: 'center 35%' }}
+                  src={campaign.about.portrait.src}
+                  alt={campaign.about.portrait.alt}
+                  style={{ objectPosition: campaign.about.portrait.position }}
                   className="w-full h-[600px] object-cover rounded-3xl shadow-2xl"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-blue-900/20 to-transparent rounded-3xl" />
@@ -145,8 +113,8 @@ const AboutSection = () => {
                   transition={{ delay: 1, duration: 0.6 }}
                   className="absolute top-6 right-6 bg-white/95 backdrop-blur-sm p-4 rounded-2xl shadow-xl"
                 >
-                  <div className="text-2xl font-bold text-blue-600">SAN</div>
-                  <div className="text-sm text-gray-600">Senior Advocate of Nigeria</div>
+                  <div className="text-2xl font-bold text-blue-600">{campaign.about.badges[0].value}</div>
+                  <div className="text-sm text-gray-600">{campaign.about.badges[0].label}</div>
                 </motion.div>
 
                 <motion.div
@@ -155,8 +123,8 @@ const AboutSection = () => {
                   transition={{ delay: 1.2, duration: 0.6 }}
                   className="absolute bottom-6 left-6 bg-white/95 backdrop-blur-sm p-4 rounded-2xl shadow-xl"
                 >
-                  <div className="text-2xl font-bold text-green-600">4 yrs</div>
-                  <div className="text-sm text-gray-600">Governor, 2015–2019</div>
+                  <div className="text-2xl font-bold text-green-600">{campaign.about.badges[1].value}</div>
+                  <div className="text-sm text-gray-600">{campaign.about.badges[1].label}</div>
                 </motion.div>
               </div>
             </motion.div>

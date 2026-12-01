@@ -4,6 +4,7 @@ import { useRef } from 'react';
 import { Image, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
+import { campaign } from '@/campaign';
 
 const GallerySection = () => {
   const ref = useRef(null);
@@ -35,50 +36,7 @@ const GallerySection = () => {
   };
 
   // Shown only until admins upload gallery images. `position` keeps faces framed when a photo is cropped.
-  const defaultImages = [
-    {
-      id: 'default-1',
-      image_url: '/images/ma4.jpeg',
-      position: 'center 10%',
-      title: 'Barr. Mohammed Abdullahi Abubakar, SAN',
-      description: 'Bauchi 2027 campaign.'
-    },
-    {
-      id: 'default-2',
-      image_url: '/images/ma3.jpeg',
-      position: 'center 20%',
-      title: 'On the Campaign Trail',
-      description: 'Addressing a campaign gathering.'
-    },
-    {
-      id: 'default-3',
-      image_url: '/images/ma2.jpeg',
-      position: 'center 20%',
-      title: 'Picking Up the Nomination Form',
-      description: 'Collecting the APC governorship nomination form for the 2027 election.'
-    },
-    {
-      id: 'default-4',
-      image_url: '/images/ma1.jpeg',
-      position: 'center 30%',
-      title: 'Addressing the People',
-      description: 'Speaking at a public event.'
-    },
-    {
-      id: 'default-5',
-      image_url: '/images/ma6.jpeg',
-      position: 'center 35%',
-      title: 'At a Public Event',
-      description: 'Among well-wishers and officials at a public event.'
-    },
-    {
-      id: 'default-6',
-      image_url: '/images/ma5.jpeg',
-      position: 'center 15%',
-      title: 'Governor of Bauchi State',
-      description: 'Portrait from his 2015 to 2019 term.'
-    }
-  ];
+  const defaultImages = campaign.gallery.map((g, i) => ({ id: `default-${i + 1}`, image_url: g.src, position: g.position, title: g.title, description: g.description }));
 
   const images = galleryImages.length > 0 ? galleryImages : defaultImages;
 

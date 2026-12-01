@@ -1,51 +1,23 @@
 import React from 'react';
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
-import { User, Scale, Landmark, Megaphone, Flag } from 'lucide-react';
+import { User } from 'lucide-react';
+import { campaign } from '@/campaign';
 
 const MeetCandidateSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true });
 
   // `position` is the CSS object-position used to keep faces framed inside the card.
-  const profiles = [
-    {
-      id: 1,
-      image: "/images/ma5.jpeg",
-      position: "center 15%",
-      title: "Lawyer & Public Servant",
-      description: "A Senior Advocate of Nigeria whose career spans the Bauchi civil service, the office of Attorney General, INEC and the National Judicial Council.",
-      icon: Scale,
-      gradient: "from-blue-600 to-blue-800"
-    },
-    {
-      id: 2,
-      image: "/images/ma1.jpeg",
-      position: "center 30%",
-      title: "Governor, 2015 to 2019",
-      description: "Led Bauchi State for four years, with work on salaries, primary health centres, roads and farming.",
-      icon: Landmark,
-      gradient: "from-green-600 to-green-800"
-    },
-    {
-      id: 3,
-      image: "/images/ma3.jpeg",
-      position: "center 20%",
-      title: "A Voice for Bauchi",
-      description: "Speaking for the priorities of the people: jobs, farming and a stronger economy for every community.",
-      icon: Megaphone,
-      gradient: "from-purple-600 to-purple-800"
-    },
-    {
-      id: 4,
-      image: "/images/ma2.jpeg",
-      position: "center 20%",
-      title: "Candidate for 2027",
-      description: "Collected the APC governorship nomination form and won the party primary. Now asking Bauchi for its mandate.",
-      icon: Flag,
-      gradient: "from-orange-600 to-orange-800"
-    }
-  ];
+  const profiles = campaign.meet.cards.map((c, i) => ({
+    id: i + 1,
+    image: c.image.src,
+    position: c.image.position,
+    title: c.title,
+    description: c.description,
+    icon: c.icon,
+    gradient: c.gradient,
+  }));
 
   return (
     <section id="meet-candidate" className="py-20 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 relative overflow-hidden">
@@ -72,7 +44,7 @@ const MeetCandidateSection = () => {
             className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-blue-500/20 to-purple-500/20 backdrop-blur-sm border border-blue-400/30 text-blue-300 rounded-full font-semibold mb-8"
           >
             <User className="w-5 h-5 mr-2" />
-            Meet M.A.
+            {campaign.meet.badge}
           </motion.div>
 
           <motion.h2
@@ -81,8 +53,8 @@ const MeetCandidateSection = () => {
             transition={{ delay: 0.4, duration: 0.8 }}
             className="text-4xl md:text-6xl font-bold text-white mb-6"
           >
-            Barr. Mohammed Abdullahi
-            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-green-400">Abubakar, SAN</span>
+            {campaign.candidate.line1}
+            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-green-400">{campaign.candidate.line2}</span>
           </motion.h2>
 
           <motion.p
@@ -91,7 +63,7 @@ const MeetCandidateSection = () => {
             transition={{ delay: 0.6, duration: 0.6 }}
             className="text-xl text-slate-300 max-w-4xl mx-auto leading-relaxed"
           >
-            A lawyer, public servant and former governor. Get to know the man asking Bauchi for its mandate in 2027.
+            {campaign.meet.paragraph}
           </motion.p>
         </motion.div>
 
