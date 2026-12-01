@@ -86,6 +86,32 @@ export const campaign = {
       { icon: Sprout, title: 'Grassroots Development', text: 'Development driven from wards and local communities upward.' },
     ] as { icon: LucideIcon; title: string; text: string }[],
   },
+  // PHOTO SLOTS: swap the `p(n, ...)` placeholders for real photos, e.g. img('sun-3.jpg', alt, position).
+  runningMateBio: {
+    heading: 'Meet the Running Mate',
+    text: 'Japhet Pada Samson is the Social Democratic Party candidate for Deputy Governor of Niger State, standing alongside Mohammed Ndarani Mohammed, SAN, on the 2027 ticket.',
+    note: 'A fuller profile will be added once confirmed by the campaign.',
+    together: { ...p(1, 'The SDP ticket together', 'center 30%'), caption: 'Governorship candidate and running mate, together for Niger State.' },
+  },
+  impact: {
+    badge: 'Service to the Community',
+    title: 'A Record of Giving Back',
+    intro: 'Reported support for education and for families in need, as covered by the press. Figures are as published by the outlets linked.',
+    items: [
+      { icon: 'GraduationCap', figure: '₦100m', title: 'Scholarships for Indigent Students', text: 'The Mohammed Ndarani Humanitarian Foundation (Women Wing) was reported to have donated ₦100 million to sponsor the education of indigent students across the Niger South Senatorial Zone, with the cheque presented in Bida.', source: 'Blueprint', url: 'https://blueprint.ng/ndarani-foundation-donates-n100m-scholarship-to-indigent-students-in-niger-south/' },
+      { icon: 'LifeBuoy', figure: '₦30m', title: 'Relief for Mokwa Flood Victims', text: 'Reported to have donated ₦30 million to victims of the Mokwa flood during a condolence visit, in May 2025.', source: 'Daily Nigerian', url: 'https://dailynigerian.com/mokwa-floods-ndarani-donates-n30m-to-victims/' },
+      { icon: 'Award', figure: '11', title: 'Postgraduate Scholarships', text: 'Reported to have awarded scholarships to 11 Niger State indigenes, up to postgraduate level, through his humanitarian foundation.', source: 'News Agency of Nigeria', url: 'https://nannews.ng/scholarship/' },
+    ],
+  },
+  highlights: {
+    badge: 'Campaign Highlights',
+    title: 'Support is Growing',
+    items: [
+      { tag: 'Education', title: '₦100 million scholarship cheque presented in Bida', text: 'Support for indigent students across Niger South through the Mohammed Ndarani Humanitarian Foundation.', image: p(2, 'Scholarship cheque presentation', 'center 30%') },
+      { tag: 'Women', title: 'Women groups stand with Ndarani', text: 'Women leaders have publicly voiced support for his candidacy and his work on inclusion.', image: p(3, 'Women supporters', 'center 30%') },
+      { tag: 'Youth', title: 'Youth groups back the movement', text: 'Young people across Niger State are rallying behind a campaign of unity and opportunity.', image: p(4, 'Youth supporters', 'center 30%') },
+    ],
+  },
   contact: {
     phone: '+234 800 000 0000',
     phoneHref: 'tel:+2348000000000',

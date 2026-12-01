@@ -59,6 +59,31 @@ const TicketSection = () => {
             </motion.div>
           ))}
         </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ delay: 0.7, duration: 0.8 }}
+          className="mt-14 grid lg:grid-cols-2 rounded-3xl overflow-hidden shadow-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900"
+        >
+          <div className="relative min-h-[18rem]">
+            <img
+              src={campaign.runningMateBio.together.src}
+              alt={campaign.runningMateBio.together.alt}
+              style={{ objectPosition: campaign.runningMateBio.together.position }}
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-slate-900/80" />
+            <p className="absolute bottom-4 left-5 right-5 text-sm text-white/90 lg:hidden">{campaign.runningMateBio.together.caption}</p>
+          </div>
+          <div className="p-8 md:p-10 flex flex-col justify-center">
+            <p className="text-blue-300 font-semibold text-sm uppercase tracking-wide mb-2">{campaign.runningMateBio.heading}</p>
+            <h3 className="text-3xl font-bold text-white mb-1">{campaign.runningMate.name}</h3>
+            <p className="text-green-400 font-medium mb-4">{campaign.runningMate.role}</p>
+            <p className="text-slate-300 leading-relaxed">{campaign.runningMateBio.text}</p>
+            <p className="text-slate-400 text-sm mt-3">{campaign.runningMateBio.note}</p>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

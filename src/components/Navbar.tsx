@@ -27,6 +27,7 @@ const Navbar = () => {
     { name: 'About', href: '#about' },
     { name: campaign.meet.badge, href: '#meet-candidate' },
     { name: 'Ticket', href: '#ticket' },
+    { name: 'Impact', href: '#impact' },
     { name: 'Agenda', href: '#agenda' },
     { name: 'Contact', href: '#contact' },
   ];
@@ -56,7 +57,7 @@ const Navbar = () => {
           </motion.div>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center space-x-8">
+          <div className="hidden lg:flex items-center space-x-5 xl:space-x-8">
             {navItems.map((item) => (
               <motion.a
                 key={item.name}
