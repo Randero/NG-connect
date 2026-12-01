@@ -39,7 +39,7 @@ export const campaign = {
     slides: [
       { ...img('san-5.jpg', 'Mohammed Ndarani Mohammed, SAN', 'center 22%'), title: 'Integrity', description: 'Legal discipline applied to public service' },
       { ...img('san-9.jpg', 'Mohammed Ndarani Mohammed, SAN', 'center 22%'), title: 'Service', description: 'Education and empowerment through his foundation' },
-      { ...img('san-7.jpg', 'Supporters at a grassroots rally', 'center 40%'), title: 'Unity', description: 'A movement growing from the grassroots' },
+      { ...img('san-3.jpg', 'In conversation with community members and the press', 'center 35%'), title: 'Unity', description: 'Listening to every community in Niger State' },
     ],
   },
   meet: {
@@ -55,7 +55,7 @@ export const campaign = {
   gallery: [
     { ...img('san-1.jpg', 'Mohammed Ndarani Mohammed, SAN', 'center top'), title: 'Mohammed Ndarani Mohammed, SAN', description: 'The SDP candidate for Governor of Niger State, 2027.' },
     { ...img('san-8.jpg', 'Scholarship cheque presentation', 'center 40%'), title: 'Investing in Education', description: 'A ₦100 million scholarship fund for indigent students, presented in Bida in February 2026.' },
-    { ...img('san-7.jpg', 'Grassroots rally', 'center 40%'), title: 'Support from the Grassroots', description: 'Supporters rally with a message of hope and perseverance.' },
+    { ...img('san-9.jpg', 'Mohammed Ndarani Mohammed, SAN', 'center 22%'), title: 'A Leader Ready to Serve', description: 'Experience, integrity and a heart for service.' },
     { ...img('san-3.jpg', 'Press engagement', 'center 35%'), title: 'Engaging the Public', description: 'In conversation with journalists and community leaders.' },
     { ...img('san-12.jpg', 'Women supporters', 'center 40%'), title: 'Women Show Their Support', description: 'Women leaders affirm their confidence in his leadership.' },
     { ...img('san-10.jpg', 'SDP campaign poster', 'center 30%'), title: 'A Brighter Niger State Is Possible', description: 'The SDP campaign message for 2027.' },
@@ -112,7 +112,7 @@ export const campaign = {
     items: [
       { tag: 'Education', title: 'A ₦100 Million Investment in Students', text: 'The Mohammed Ndarani Humanitarian Foundation presented a ₦100 million scholarship fund in Bida in February 2026, opening doors for indigent students across the zone.', image: img('san-8.jpg', 'Scholarship cheque presentation in Bida', 'center 45%') },
       { tag: 'Women', title: 'Women Leaders Affirm Their Confidence', text: 'Women’s groups gathered to express confidence in his leadership, pointing to his support for education, cooperatives and women’s empowerment.', image: img('san-12.jpg', 'Women supporters at a rally', 'center 45%') },
-      { tag: 'Youth', title: 'A Grassroots Movement Gathers Pace', text: 'Supporters took to the streets with a message of hope, while youth and women coalitions from across Niger State pledged to mobilise behind his candidacy.', image: img('san-7.jpg', 'Supporters at a grassroots rally', 'center 40%') },
+      { tag: 'Community', title: 'Listening to the People of Niger State', text: 'Out among community members and the press, he keeps the campaign open and accessible, while youth and women coalitions across the state have pledged to mobilise behind his candidacy.', image: img('san-3.jpg', 'In conversation with community members and the press', 'center 35%') },
     ],
   },
   contact: {
