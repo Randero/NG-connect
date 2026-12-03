@@ -80,9 +80,9 @@ const Footer = () => {
 
             <div className="flex items-center space-x-4 mb-6">
               <img
-                src={campaign.about.portrait.src}
+                src={campaign.gallery[0].src}
                 alt={campaign.candidate.fullName}
-                style={{ objectPosition: campaign.about.portrait.position }}
+                style={{ objectPosition: campaign.gallery[0].position }}
                 className="w-16 h-16 rounded-full object-cover ring-2 ring-white/30"
               />
               <div>

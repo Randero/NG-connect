@@ -102,7 +102,7 @@ const AboutSection = () => {
                   src={campaign.about.portrait.src}
                   alt={campaign.about.portrait.alt}
                   style={{ objectPosition: campaign.about.portrait.position }}
-                  className="w-full h-[600px] object-cover rounded-3xl shadow-2xl"
+                  className="w-full aspect-[3/4] object-cover rounded-3xl shadow-2xl"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-blue-900/20 to-transparent rounded-3xl" />
                 
@@ -121,7 +121,7 @@ const AboutSection = () => {
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={isInView ? { opacity: 1, scale: 1 } : {}}
                   transition={{ delay: 1.2, duration: 0.6 }}
-                  className="absolute bottom-6 left-6 bg-white/95 backdrop-blur-sm p-4 rounded-2xl shadow-xl"
+                  className="absolute top-6 left-6 bg-white/95 backdrop-blur-sm p-4 rounded-2xl shadow-xl"
                 >
                   <div className="text-2xl font-bold text-green-600">{campaign.about.badges[1].value}</div>
                   <div className="text-sm text-gray-600">{campaign.about.badges[1].label}</div>

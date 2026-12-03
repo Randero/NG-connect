@@ -27,7 +27,7 @@ export const campaign = {
     office: 'Governor',
     year: '2027',
   },
-  runningMate: { name: 'Japhet Pada Samson', role: 'Deputy Governorship Candidate', photo: img('running-mate.jpg', 'Japhet Pada Samson', 'center 20%') },
+  runningMate: { name: 'Japhet Pada Samson', role: 'Deputy Governorship Candidate', photo: img('san-14.jpg', 'Japhet Pada Samson', 'center 8%') },
   hero: {
     badge: 'SDP · Niger State 2027 Campaign',
     paragraph: 'A Senior Advocate of Nigeria and the Social Democratic Party candidate for Governor of Niger State. Join a movement for unity, accountability and opportunity in every community.',
@@ -37,9 +37,10 @@ export const campaign = {
       { value: '24 hrs', label: 'Review Time' },
     ],
     slides: [
-      { ...img('san-5.jpg', 'Mohammed Ndarani Mohammed, SAN', 'center 22%'), title: 'Integrity', description: 'Legal discipline applied to public service' },
-      { ...img('san-9.jpg', 'Mohammed Ndarani Mohammed, SAN', 'center 22%'), title: 'Service', description: 'Education and empowerment through his foundation' },
-      { ...img('san-3.jpg', 'In conversation with community members and the press', 'center 35%'), title: 'Unity', description: 'Listening to every community in Niger State' },
+      { ...img('san-2.jpg', 'Mohammed Ndarani Mohammed, SAN', 'center 20%'), title: 'Visionary Leadership', description: 'A brighter future for every community in Niger State' },
+      { ...img('san-9.jpg', 'Mohammed Ndarani Mohammed, SAN', 'center 20%'), title: 'Service to the People', description: 'Education and empowerment through his foundation' },
+      { ...img('san-4.jpg', 'Mohammed Ndarani Mohammed, SAN, addressing a gathering', 'center 25%'), title: 'Close to the People', description: 'Listening, engaging and speaking for every community' },
+      { ...img('san-5.jpg', 'Mohammed Ndarani Mohammed, SAN', 'center 20%'), title: 'Experience You Can Trust', description: 'Legal discipline applied to public service' },
     ],
   },
   meet: {
@@ -49,15 +50,18 @@ export const campaign = {
       { image: img('san-2.jpg', 'Mohammed Ndarani Mohammed, SAN', 'center 20%'), title: 'Distinguished Advocate', description: 'A Senior Advocate of Nigeria, among the most senior ranks of the Nigerian bar, with a respect for the rule of law and due process.', icon: Scale, gradient: 'from-blue-600 to-blue-800' },
       { image: img('san-11.jpg', 'The SDP ticket', 'center 30%'), title: 'A Balanced Ticket', description: 'Contesting alongside Japhet Pada Samson, the party’s candidate for Deputy Governor of Niger State.', icon: Landmark, gradient: 'from-green-600 to-green-800' },
       { image: img('san-3.jpg', 'In conversation with the press', 'center 35%'), title: 'Open and Accessible', description: 'Regularly engages the public and the press, with a campaign built on issues rather than personalities.', icon: Megaphone, gradient: 'from-purple-600 to-purple-800' },
-      { image: img('san-10.jpg', 'SDP campaign poster', 'center 30%'), title: 'Candidate for 2027', description: 'Standing on the SDP platform for a brighter Niger State, with unity and inclusive development at its heart.', icon: Flag, gradient: 'from-orange-600 to-orange-800' },
+      { image: img('san-16.jpg', 'Mohammed Ndarani Mohammed, SAN', 'center 14%'), title: 'Candidate for 2027', description: 'Standing on the SDP platform for a brighter Niger State, with unity and inclusive development at its heart.', icon: Flag, gradient: 'from-orange-600 to-orange-800' },
     ] as { image: Img; title: string; description: string; icon: LucideIcon; gradient: string }[],
   },
   gallery: [
     { ...img('san-1.jpg', 'Mohammed Ndarani Mohammed, SAN', 'center top'), title: 'Mohammed Ndarani Mohammed, SAN', description: 'The SDP candidate for Governor of Niger State, 2027.' },
+    { ...img('san-4.jpg', 'Addressing a gathering', 'center 25%'), title: 'Speaking for the People', description: 'Addressing community leaders and supporters.' },
     { ...img('san-8.jpg', 'Scholarship cheque presentation', 'center 40%'), title: 'Investing in Education', description: 'A ₦100 million scholarship fund for indigent students, presented in Bida in February 2026.' },
-    { ...img('san-9.jpg', 'Mohammed Ndarani Mohammed, SAN', 'center 22%'), title: 'A Leader Ready to Serve', description: 'Experience, integrity and a heart for service.' },
     { ...img('san-3.jpg', 'Press engagement', 'center 35%'), title: 'Engaging the Public', description: 'In conversation with journalists and community leaders.' },
     { ...img('san-12.jpg', 'Women supporters', 'center 40%'), title: 'Women Show Their Support', description: 'Women leaders affirm their confidence in his leadership.' },
+    { ...img('san-16.jpg', 'Mohammed Ndarani Mohammed, SAN for Governor', 'center top'), title: 'For Governor of Niger State', description: 'The SDP candidate for Governor, 2027.' },
+    { ...img('san-14.jpg', 'Japhet Pada Samson for Deputy Governor', 'center top'), title: 'For Deputy Governor', description: 'Japhet Pada Samson, the SDP running mate.' },
+    { ...img('san-0.jpg', 'SDP Liberation 2027 campaign poster', 'center 30%'), title: 'Liberation 2027', description: 'Competence, credibility and accountability.' },
     { ...img('san-10.jpg', 'SDP campaign poster', 'center 30%'), title: 'A Brighter Niger State Is Possible', description: 'The SDP campaign message for 2027.' },
   ],
   about: {
@@ -71,7 +75,7 @@ export const campaign = {
       'Backed by women’s and youth coalitions from across Niger State',
     ],
     footnote: 'Giving and endorsements are as reported by the press and supporters. Demo content, to be confirmed by the campaign before public use.',
-    portrait: img('portrait-full.jpg', 'Mohammed Ndarani Mohammed, SAN', 'center 12%'),
+    portrait: img('san-16.jpg', 'Mohammed Ndarani Mohammed, SAN, SDP candidate for Governor of Niger State', 'center top'),
     badges: [{ value: '₦100m', label: 'Education fund (reported)' }, { value: 'SDP', label: 'Governorship Candidate' }],
     visionCards: [
       { icon: Shield, title: 'Security & Peace', description: 'Safer communities across all 25 local government areas, with the protection of lives and livelihoods first.' },
