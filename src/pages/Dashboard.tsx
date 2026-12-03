@@ -49,11 +49,13 @@ import {
   rewardAmount,
   rewardLabel,
 } from '@/lib/rewards';
+import { usePlatformSettings } from '@/hooks/usePlatformSettings';
 
 const Dashboard = () => {
   const { user, userProfile, signOut, loading: authLoading, profileError, refreshProfile } = useAuth();
   
   const navigate = useNavigate();
+  const { availability } = usePlatformSettings();
   const [galleryImages, setGalleryImages] = useState<any[]>([]);
   const [selectedImages, setSelectedImages] = useState<any[]>([]);
   const [selectedPlatform, setSelectedPlatform] = useState<string>('');
@@ -175,6 +177,10 @@ const Dashboard = () => {
   };
 
   const handlePlatformSelect = (platform: string) => {
+    if (isPlatformKey(platform) && !availability[platform]) {
+      errorToast('Not available', `${platformLabel(platform)} rewards are not available right now. Please choose another platform.`);
+      return;
+    }
     setSelectedPlatform(platform);
     setShowPlatformDialog(false);
     setShowRewardDialog(true);
@@ -946,20 +952,23 @@ const Dashboard = () => {
                 { name: 'twitter', icon: Twitter, color: 'bg-black', label: 'X (Twitter)' }
               ].map((platform) => {
                 const PlatformIcon = platform.icon;
+                const available = isPlatformKey(platform.name) ? availability[platform.name] : true;
                 return (
                   <motion.button
                     key={platform.name}
                     onClick={() => handlePlatformSelect(platform.name)}
-                    className="flex items-center space-x-4 p-4 rounded-xl border-2 border-gray-200 hover:border-blue-300 hover:bg-blue-50 transition-all duration-200"
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
+                    disabled={!available}
+                    aria-disabled={!available}
+                    className={`flex items-center space-x-4 p-4 rounded-xl border-2 transition-all duration-200 ${available ? 'border-gray-200 hover:border-blue-300 hover:bg-blue-50' : 'border-gray-200 bg-gray-50 opacity-60 grayscale cursor-not-allowed'}`}
+                    whileHover={available ? { scale: 1.02 } : undefined}
+                    whileTap={available ? { scale: 0.98 } : undefined}
                   >
                     <div className={`w-12 h-12 ${platform.color} rounded-xl flex items-center justify-center`}>
                       <PlatformIcon className="w-6 h-6 text-white" />
                     </div>
                     <div className="text-left">
                       <h3 className="font-semibold text-gray-900">{platform.label}</h3>
-                      <p className="text-sm text-gray-600">Share on {platform.label}</p>
+                      <p className="text-sm text-gray-600">{available ? `Share on ${platform.label}` : 'Currently not available'}</p>
                     </div>
                   </motion.button>
                 );

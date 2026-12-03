@@ -16,9 +16,9 @@ interface PlatformConfig {
 }
 
 export const PLATFORMS: Record<PlatformKey, PlatformConfig> = {
-  facebook: { label: 'Facebook', airtime: 200, dataMB: 200, domains: ['facebook.com', 'fb.com', 'fb.watch'] },
-  instagram: { label: 'Instagram', airtime: 500, dataMB: 500, domains: ['instagram.com', 'instagr.am'] },
-  twitter: { label: 'X (Twitter)', airtime: 700, dataMB: 700, domains: ['x.com', 'twitter.com', 't.co'] },
+  facebook: { label: 'Facebook', airtime: 500, dataMB: 500, domains: ['facebook.com', 'fb.com', 'fb.watch'] },
+  instagram: { label: 'Instagram', airtime: 700, dataMB: 700, domains: ['instagram.com', 'instagr.am'] },
+  twitter: { label: 'X (Twitter)', airtime: 1000, dataMB: 1000, domains: ['x.com', 'twitter.com', 't.co'] },
 };
 
 export const PLATFORM_KEYS = Object.keys(PLATFORMS) as PlatformKey[];

@@ -5,16 +5,19 @@ import { Zap, Facebook, Instagram, X, DollarSign, Smartphone, Clock, CheckCircle
 import { Button } from '@/components/ui/button';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
-import { airtimeLabel, dataLabel } from '@/lib/rewards';
+import { airtimeLabel, dataLabel, type PlatformKey } from '@/lib/rewards';
+import { usePlatformSettings } from '@/hooks/usePlatformSettings';
 
 const PostEarnSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true });
   const navigate = useNavigate();
   const { user } = useAuth();
+  const { availability } = usePlatformSettings();
 
   const platforms = [
     {
+      key: 'facebook' as PlatformKey,
       name: 'Facebook',
       icon: Facebook,
       reward: airtimeLabel('facebook'),
@@ -27,6 +30,7 @@ const PostEarnSection = () => {
       border: 'border-[#1877F2]/20',
     },
     {
+      key: 'instagram' as PlatformKey,
       name: 'Instagram',
       icon: Instagram,
       reward: airtimeLabel('instagram'),
@@ -39,6 +43,7 @@ const PostEarnSection = () => {
       border: 'border-[#833AB4]/20',
     },
     {
+      key: 'twitter' as PlatformKey,
       name: 'X',
       icon: X,
       reward: airtimeLabel('twitter'),
@@ -136,12 +141,12 @@ const PostEarnSection = () => {
                 type: "spring",
                 stiffness: 120
               }}
-              whileHover={{ 
+              whileHover={availability[platform.key] ? { 
                 scale: 1.03, 
                 y: -8,
                 transition: { duration: 0.3 }
-              }}
-              className="group relative"
+              } : undefined}
+              className={`group relative ${availability[platform.key] ? '' : 'opacity-60 grayscale'}`}
             >
               {/* Main Card Container */}
               <div className="relative h-96 rounded-3xl overflow-hidden bg-white border border-gray-100 shadow-lg group-hover:shadow-2xl transition-all duration-500">
@@ -206,10 +211,12 @@ const PostEarnSection = () => {
                   <motion.button
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
-                    onClick={() => user ? navigate('/dashboard') : navigate('/auth')}
-                    className="w-full py-2.5 px-4 rounded-lg font-medium text-white bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 transition-all duration-300 shadow-md hover:shadow-lg text-sm"
+                    onClick={() => availability[platform.key] && (user ? navigate('/dashboard') : navigate('/auth'))}
+                    disabled={!availability[platform.key]}
+                    aria-disabled={!availability[platform.key]}
+                    className="w-full disabled:cursor-not-allowed disabled:from-gray-400 disabled:to-gray-500 disabled:shadow-none py-2.5 px-4 rounded-lg font-medium text-white bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 transition-all duration-300 shadow-md hover:shadow-lg text-sm"
                   >
-                    Choose {platform.name}
+                    {availability[platform.key] ? `Choose ${platform.name}` : 'Currently not available'}
                   </motion.button>
                 </div>
               </div>

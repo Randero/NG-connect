@@ -21,8 +21,10 @@ import { successToast, errorToast } from '@/components/ui/enhanced-toast';
 import { platformLabel, rewardAmount } from '@/lib/rewards';
 import { callAdminFunction } from '@/lib/adminApi';
 import { NewsManager } from '@/components/NewsManager';
+import { RewardSettings } from '@/components/RewardSettings';
 import { 
   Shield, 
+  Zap,
   Users, 
   Image as ImageIcon, 
   TrendingUp, 
@@ -813,7 +815,7 @@ const AdminDashboard = () => {
           transition={{ delay: 0.5 }}
         >
           <Tabs defaultValue="analytics" className="space-y-8">
-            <TabsList className="grid w-full grid-cols-3 md:grid-cols-6 h-auto bg-card/50 backdrop-blur-sm border border-border/50">
+            <TabsList className="grid w-full grid-cols-3 md:grid-cols-7 h-auto bg-card/50 backdrop-blur-sm border border-border/50">
               <TabsTrigger value="analytics" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
                 <BarChart3 className="w-4 h-4 mr-2" />
                 Analytics
@@ -834,11 +836,19 @@ const AdminDashboard = () => {
                 <Newspaper className="w-4 h-4 mr-2" />
                 News
               </TabsTrigger>
+              <TabsTrigger value="rewards" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+                <Zap className="w-4 h-4 mr-2" />
+                Rewards
+              </TabsTrigger>
               <TabsTrigger value="contact" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
                 <MessageSquare className="w-4 h-4 mr-2" />
                 Messages
               </TabsTrigger>
             </TabsList>
+
+            <TabsContent value="rewards">
+              <RewardSettings />
+            </TabsContent>
 
             {/* Analytics Overview */}
             <TabsContent value="analytics">
