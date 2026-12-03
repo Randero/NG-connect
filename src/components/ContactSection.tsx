@@ -174,7 +174,7 @@ const ContactSection = () => {
       links: [
         { label: campaign.contact.phone, href: campaign.contact.phoneHref },
       ],
-      description: 'Demo placeholder number'
+      description: 'Call the campaign office'
     },
     {
       icon: Mail,
@@ -182,7 +182,7 @@ const ContactSection = () => {
       links: [
         { label: campaign.contact.email, href: `mailto:${campaign.contact.email}` },
       ],
-      description: 'Demo placeholder address'
+      description: 'Write to the campaign team'
     },
     {
       icon: MapPin,

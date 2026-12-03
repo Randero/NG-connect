@@ -11,7 +11,7 @@ const img = (file: string, alt: string, position = 'center 25%'): Img => ({ src:
 
 export const campaign = {
   id: 'niger',
-  demoMode: true,
+  demoMode: false,
   brand: {
     name: 'Ndarani Connect',
     tagline: 'Niger for Change',
@@ -74,7 +74,7 @@ export const campaign = {
       '₦30 million in relief for victims of the Mokwa flood (reported)',
       'Backed by women’s and youth coalitions from across Niger State',
     ],
-    footnote: 'Giving and endorsements are as reported by the press and supporters. Demo content, to be confirmed by the campaign before public use.',
+    footnote: 'Giving and endorsements are as reported by the press and supporters.',
     portrait: img('san-16.jpg', 'Mohammed Ndarani Mohammed, SAN, SDP candidate for Governor of Niger State', 'center top'),
     badges: [{ value: '₦100m', label: 'Education fund (reported)' }, { value: 'SDP', label: 'Governorship Candidate' }],
     visionCards: [

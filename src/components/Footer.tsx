@@ -194,9 +194,6 @@ const Footer = () => {
               className="text-gray-300 text-sm"
             >
               © {new Date().getFullYear()} {campaign.brand.name}. All rights reserved.
-              {campaign.demoMode && (
-                <span className="ml-3 inline-block rounded-full border border-white/30 px-2 py-0.5 text-xs text-gray-200">Demo preview</span>
-              )}
             </motion.p>
             <motion.p
               initial={{ opacity: 0 }}
