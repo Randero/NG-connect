@@ -122,7 +122,7 @@ export const campaign = {
   contact: {
     phone: '+234 800 000 0000',
     phoneHref: 'tel:+2348000000000',
-    email: 'info@example.com',
+    email: 'gost@gmail.com',
     office: 'Campaign Office, Minna, Niger State',
   },
   footer: {
